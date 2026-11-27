@@ -1,0 +1,1734 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ECEFE3">
+<title>Guia de Consulta do Firefly · Uma canção da Relva e da Selva</title>
+<meta name="description" content="Guia de consulta rápida de The Wildsea em português, para o Firefly durante a sessão.">
+<!-- Isotipo (Favicon) sem fundo, aumentado em 1.5x e focado só no vaga-lume -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3CradialGradient id='g' cx='50%25' cy='50%25' r='50%25'%3E%3Cstop offset='0%25' stop-color='%23EDB63F' stop-opacity='0.6'/><stop offset='100%25' stop-color='%23B9791A' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='26' fill='url(%23g)'/%3E%3Cpath d='M26 23 C16 14, 8 20, 12 28 C15 32, 22 30, 24 25 Z' fill='%23DCE5D4' fill-opacity='0.35' stroke='%23DCE5D4' stroke-width='1.5' stroke-linecap='round'/%3E%3Cpath d='M38 23 C48 14, 56 20, 52 28 C49 32, 42 30, 40 25 Z' fill='%23DCE5D4' fill-opacity='0.35' stroke='%23DCE5D4' stroke-width='1.5' stroke-linecap='round'/%3E%3Cellipse cx='32' cy='25' rx='3' ry='4' fill='%23DCE5D4'/%3E%3Cellipse cx='32' cy='36' rx='6' ry='9' fill='%23EDB63F'/%3E%3Ccircle cx='32' cy='36' r='2.5' fill='%23FFF4CC'/%3E%3C/svg%3E">
+<style>
+:root{
+  --paper:#ECEFE3;--panel:#F6F8EF;--ink:#17261D;--soft:#45594B;--leaf:#2F5D3A;--leaf2:#E1E9D6;
+  --lantern:#B9791A;--line:#C6CFBA;--head:#DDE5CF;--mark:#F3D98A;--box:#F6F8EF;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --safe-b:env(safe-area-inset-bottom,0px);--safe-t:env(safe-area-inset-top,0px);
+  color-scheme:light;
+}
+:root[data-theme="dark"]{--paper:#0E1812;--panel:#14231A;--ink:#DCE5D4;--soft:#A2B5A6;--leaf:#86C492;--leaf2:#1B2E22;--lantern:#EDB63F;--line:#2A3C30;--head:#1B2E22;--mark:#5E4A12;--box:#0E1812;color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#0E1812;--panel:#14231A;--ink:#DCE5D4;--soft:#A2B5A6;--leaf:#86C492;--leaf2:#1B2E22;--lantern:#EDB63F;--line:#2A3C30;--head:#1B2E22;--mark:#5E4A12;--box:#0E1812;color-scheme:dark}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:16px;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--paper);color:var(--ink);font:16.5px/1.62 var(--sans);-webkit-text-size-adjust:100%;overflow-x:hidden}
+a{color:var(--leaf);text-underline-offset:3px}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--lantern);outline-offset:2px;border-radius:6px}
+.layout{display:grid;grid-template-columns:304px minmax(0,1fr);min-height:100vh}
+
+/* ---------- barra lateral ---------- */
+.side{position:sticky;top:0;height:100vh;overflow:auto;border-right:1px solid var(--line);background:var(--panel);padding:18px 14px 28px;scrollbar-width:thin}
+.brand{font:700 18px/1.2 var(--serif);margin:2px 6px 14px;display:flex;align-items:center;gap:12px}
+.brand svg{flex:none;width:63px;height:63px}
+.brand-text small{display:block;font:400 12.5px/1.4 var(--sans);color:var(--soft);margin-top:3px}
+.tools{display:flex;gap:6px;margin:0 4px 14px}
+.search{flex:1;min-width:0;padding:9px 11px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);font:inherit;font-size:15px}
+.btn{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:10px;padding:8px 12px;font:inherit;font-size:14px;cursor:pointer;transition:border-color .15s,transform .12s}
+.btn:hover{border-color:var(--leaf)}.btn:active{transform:scale(.97)}
+nav{position:relative}
+nav ol{list-style:none;margin:0;padding:0}
+nav .ch>a{display:flex;gap:9px;align-items:baseline;padding:7px 8px 7px 24px;border-radius:8px;color:var(--ink);text-decoration:none;font-weight:600;font-size:14.5px;transition:background .15s}
+nav .ch>a:hover{background:var(--leaf2)}
+nav .n{display:inline-block;min-width:1.55em;color:var(--soft);font-weight:500;font-variant-numeric:tabular-nums}
+nav .ch ul{list-style:none;margin:0 0 6px;padding:0 0 0 36px;display:none}
+nav .ch.open ul{display:block;animation:unfold .24s ease both}
+nav .ch ul a{display:block;padding:3px 6px;color:var(--soft);text-decoration:none;font-size:13.5px;border-radius:5px}
+nav .ch ul a:hover{color:var(--ink);background:var(--leaf2)}
+nav .ch.hide{display:none}
+nav .ch.active>a{background:var(--leaf2)}
+.glider{position:absolute;left:9px;top:0;width:9px;height:9px;margin-top:-4.5px;border-radius:50%;background:var(--lantern);pointer-events:none;opacity:0;
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--lantern) 26%,transparent),0 0 12px 3px color-mix(in srgb,var(--lantern) 55%,transparent);
+  transition:transform .42s cubic-bezier(.3,1.25,.5,1),opacity .3s}
+.glider.on{opacity:1;animation:glow 2.8s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 0 5px color-mix(in srgb,var(--lantern) 14%,transparent),0 0 18px 6px color-mix(in srgb,var(--lantern) 62%,transparent)}}
+@keyframes unfold{from{opacity:0;transform:translateY(-4px)}}
+
+/* ---------- conteúdo ---------- */
+main{padding:0 clamp(18px,4vw,56px) 90px;min-width:0}
+.wrap{max-width:860px;margin:0 auto}
+.hero{position:relative;padding:clamp(34px,7vw,70px) 0 24px;border-bottom:1px solid var(--line);overflow:hidden}
+.hero>*:not(.flies){position:relative;z-index:1}
+.hero h1{font:700 clamp(32px,6vw,58px)/1.04 var(--serif);margin:0 0 12px;letter-spacing:-.01em}
+.hero .sub{font:italic 400 clamp(16px,2.3vw,21px)/1.4 var(--serif);color:var(--soft);margin:0 0 20px}
+.hero blockquote{margin:0 0 18px;padding:2px 0 2px 16px;border-left:3px solid var(--lantern);font:italic 400 17px/1.55 var(--serif)}
+.hero p{margin:0 0 10px;max-width:68ch}
+.flies{position:absolute;inset:0;pointer-events:none;z-index:0}
+.fly{position:absolute;width:5px;height:5px;border-radius:50%;background:var(--lantern);opacity:0;
+  box-shadow:0 0 6px 2px color-mix(in srgb,var(--lantern) 60%,transparent),0 0 16px 5px color-mix(in srgb,var(--lantern) 30%,transparent);
+  animation:drift var(--d) ease-in-out var(--dl) infinite}
+@keyframes drift{0%{opacity:0;transform:translate(0,0)}12%{opacity:.95}50%{opacity:.35;transform:translate(var(--x),var(--y))}88%{opacity:.9}100%{opacity:0;transform:translate(calc(var(--x)*-.4),calc(var(--y)*1.6))}}
+.rise{opacity:0;transform:translateY(14px);animation:rise .7s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(var(--i)*110ms)}
+@keyframes rise{to{opacity:1;transform:none}}
+
+.tocbox{margin:26px 0 8px;padding:20px 22px 12px;background:var(--panel);border:1px solid var(--line);border-radius:14px}
+.tocbox h2{font:700 22px/1.2 var(--serif);margin:0 0 12px}
+.tocbox>ol{list-style:none;margin:0;padding:0;columns:2;column-gap:34px}
+.tocbox>ol>li{break-inside:avoid;margin:0 0 14px}
+.tocbox a.big{display:flex;gap:10px;font-weight:700;color:var(--ink);text-decoration:none;font-size:15.5px}
+.tocbox a.big:hover{color:var(--leaf);text-decoration:underline}
+.tocbox .n{min-width:1.6em;color:var(--soft);font-weight:500;font-variant-numeric:tabular-nums}
+.tocbox ul{list-style:none;margin:3px 0 0;padding:0 0 0 2.6em}
+.tocbox ul a{color:var(--soft);text-decoration:none;font-size:14px;line-height:1.7}
+.tocbox ul a:hover{color:var(--ink);text-decoration:underline}
+.tocbox ul li{display:inline}
+.tocbox ul li:not(:last-child)::after{content:" · ";color:var(--line)}
+.chapter{padding-top:46px}
+.chapter>h2{font:700 clamp(26px,3.6vw,34px)/1.15 var(--serif);margin:0 0 8px;display:flex;gap:12px;align-items:baseline;position:relative;padding-bottom:8px}
+.chapter>h2::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;background:linear-gradient(90deg,var(--lantern),transparent 70%);transform-origin:left;transform:scaleX(0);transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.chapter.seen>h2::after{transform:scaleX(1)}
+.chapter>h2 .n{color:var(--lantern);font-weight:700;font-variant-numeric:tabular-nums}
+.chapter h3{font:700 20px/1.25 var(--serif);margin:30px 0 8px;position:relative}
+.anc{position:absolute;left:-1.1em;color:var(--line);text-decoration:none;font:400 .8em var(--sans);opacity:0;transition:opacity .15s}
+h2:hover .anc,h3:hover .anc,.anc:focus{opacity:1;color:var(--lantern)}
+.epi{font:italic 400 18px/1.5 var(--serif);color:var(--soft);margin:0 0 18px}
+.chapter p,.chapter li{max-width:72ch}
+.chapter p{margin:0 0 12px}
+.chapter ul,.chapter ol{padding-left:1.25em;margin:0 0 14px}
+.chapter li{margin:3px 0}
+.tw{overflow-x:auto;margin:14px 0 20px;border:1px solid var(--line);border-radius:12px;background:var(--panel);transition:opacity .5s,transform .5s}
+.js .chapter:not(.seen) .tw{opacity:0;transform:translateY(10px)}
+table{border-collapse:collapse;width:100%;font-size:15px;min-width:520px}
+th{background:var(--head);text-align:left;font-weight:700;padding:9px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--leaf2) 45%,transparent)}
+td:first-child{white-space:nowrap}
+mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 1px;animation:flash .6s ease}
+@keyframes flash{from{background:var(--lantern)}}
+.empty{display:none;padding:28px 0;color:var(--soft);font:italic 18px var(--serif)}
+.foot{margin-top:60px;padding-top:18px;border-top:1px solid var(--line);color:var(--soft);font-size:14px}
+.foot .btn{margin-top:10px}
+
+/* ---------- tracks (como no livro: círculos ligados por traços) ---------- */
+.track{display:inline-flex;align-items:center;vertical-align:middle;white-space:nowrap;padding:3px 0}
+.track .ln{display:block;width:7px;height:2px;background:var(--ink);opacity:.8}
+.track .b{position:relative;width:20px;height:20px;border-radius:50%;border:2px solid var(--ink);background:var(--box);padding:0;margin:0;cursor:pointer;color:var(--ink);flex:none;transition:transform .12s,background .2s}
+.track .b:hover{transform:scale(1.1)}
+.track .b::before,.track .b::after{content:"";position:absolute;left:50%;top:50%;height:2.5px;border-radius:2px;background:currentColor;width:0;transform-origin:center;transition:width .22s cubic-bezier(.3,1.4,.5,1)}
+.track .b.m::before{width:150%;transform:translate(-50%,-50%) rotate(-45deg)}
+.track .b.x{background:color-mix(in srgb,var(--lantern) 18%,var(--box));border-color:var(--lantern);color:var(--lantern)}
+.track .b.x::before{width:78%;transform:translate(-50%,-50%) rotate(45deg)}
+.track .b.x::after{width:78%;transform:translate(-50%,-50%) rotate(-45deg)}
+.track .b.pop{animation:pop .3s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{40%{transform:scale(1.3)}}
+.track.hid .b{cursor:default;border-style:dashed;opacity:.75}
+.track.hid .b::before{content:"?";width:auto;height:auto;background:none;transform:translate(-50%,-52%);font:700 12px/1 var(--sans)}
+.track.hid .b:hover{transform:none}
+.track.long .b{width:15px;height:15px}.track.long .ln{width:4px}
+
+/* ---------- mobile: dock, painel de busca, tabelas em cartões ---------- */
+.dock,.sheet,.scrim{display:none}
+@media (max-width:900px){
+  body{font-size:17px}
+  .layout{display:block}
+  .side{position:fixed;z-index:40;left:0;top:0;bottom:0;width:min(88vw,360px);transform:translateX(-102%);transition:transform .26s cubic-bezier(.3,.8,.3,1);padding-top:calc(18px + var(--safe-t));padding-bottom:calc(28px + var(--safe-b))}
+  body.drawer .side{transform:none;box-shadow:0 0 44px rgba(0,0,0,.4)}
+  .scrim{display:block;position:fixed;inset:0;background:rgba(5,12,8,.5);z-index:35;opacity:0;pointer-events:none;transition:opacity .25s}
+  body.drawer .scrim{opacity:1;pointer-events:auto}
+  nav .ch>a{padding:11px 10px 11px 26px;font-size:16px;min-height:44px;align-items:center}
+  nav .ch ul a{padding:9px 8px;font-size:15px}
+  .side .tools{display:none}
+  main{padding:0 18px calc(96px + var(--safe-b))}
+  .hero{padding-top:calc(30px + var(--safe-t))}
+  .hero blockquote{font-size:16.5px}
+  .tocbox{padding:16px 16px 6px;border-radius:14px}
+  .tocbox>ol{columns:1}
+  .tocbox a.big{padding:6px 0;font-size:16px}
+  .chapter{padding-top:38px;scroll-margin-top:8px}
+  .chapter>h2{font-size:27px}
+  .anc{display:none}
+  .tw{border:0;background:none;overflow:visible;margin:12px 0 18px}
+  table{display:block;min-width:0}
+  thead{display:none}
+  tbody,tr,td{display:block}
+  tbody tr{background:var(--panel);border:1px solid var(--line);border-radius:12px;margin:0 0 10px;padding:10px 14px 8px}
+  tbody tr:nth-child(even) td{background:none}
+  td{border:0;padding:2px 0;white-space:normal}
+  td:first-child{font-weight:700;font-size:16.5px;padding-bottom:3px;white-space:normal}
+  td:not(:first-child)[data-l]::before{content:attr(data-l);display:block;font-size:12px;font-weight:600;color:var(--soft);margin-top:7px}
+  .track .b{width:26px;height:26px}.track .ln{width:8px}
+  .track.long{white-space:normal;flex-wrap:wrap;row-gap:6px}
+  .track.long .b{width:21px;height:21px}
+  .dock{display:flex;position:fixed;z-index:30;left:50%;transform:translateX(-50%);bottom:calc(12px + var(--safe-b));gap:4px;padding:6px;border-radius:999px;background:color-mix(in srgb,var(--panel) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);box-shadow:0 8px 28px rgba(0,0,0,.28);transition:transform .3s,opacity .3s}
+  .dock button{border:0;background:none;color:var(--ink);font:600 14px var(--sans);padding:11px 15px;border-radius:999px;min-height:44px;cursor:pointer}
+  .dock button:active{background:var(--leaf2)}
+  .dock .go{background:var(--lantern);color:#1a1200}
+  body.sheetopen .dock{transform:translate(-50%,140%);opacity:0}
+  .sheet{display:flex;gap:8px;position:fixed;z-index:31;left:10px;right:10px;bottom:calc(10px + var(--safe-b));padding:10px;border-radius:18px;background:var(--panel);border:1px solid var(--line);box-shadow:0 10px 34px rgba(0,0,0,.35);transform:translateY(160%);transition:transform .28s cubic-bezier(.3,.9,.3,1)}
+  body.sheetopen .sheet{transform:none}
+  .sheet .search{font-size:17px;padding:12px 14px}
+  .sheet .btn{min-height:46px}
+}
+@media (min-width:901px){.dock,.sheet{display:none!important}}
+@media (max-width:420px){.hero h1{font-size:34px}}
+.reduce *,.reduce *::before,.reduce *::after{animation:none!important;transition:none!important}
+.reduce .rise{opacity:1;transform:none}
+.reduce .chapter>h2::after{transform:scaleX(1)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rise{opacity:1;transform:none}}
+@media print{
+  .side,.dock,.sheet,.scrim,.flies{display:none!important}
+  .layout{display:block}body{background:#fff;color:#000;font-size:11.5pt}
+  .chapter{padding-top:22px}.tw{break-inside:avoid;overflow:visible;opacity:1!important;transform:none!important}
+  .chapter>h2::after{transform:scaleX(1)}
+  :root{--paper:#fff;--panel:#fff;--ink:#000;--soft:#333;--line:#bbb;--head:#eee;--leaf2:#f5f5f5;--box:#fff}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside class="side" aria-label="Sumário">
+  <div class="brand">
+    <!-- Isologo integrado no topo da barra lateral (aumentado em 1.5x) -->
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 56" width="63" height="54.25" role="img" aria-hidden="true">
+      <defs>
+        <radialGradient id="fireflyGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#EDB63F" stop-opacity="0.4"/>
+          <stop offset="100%" stop-color="#B9791A" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <g transform="translate(0, 0)">
+        <g transform="translate(0, 32)">
+          <line x1="0" y1="4" x2="52" y2="4" stroke="#EDB63F" stroke-width="2.5" stroke-linecap="round"/>
+          <rect x="2" y="-5" width="12" height="12" rx="2.5" fill="none" stroke="#EDB63F" stroke-width="2"/>
+          <line x1="5" y1="1" x2="11" y2="-1" stroke="#EDB63F" stroke-width="2" stroke-linecap="round"/>
+          <rect x="20" y="-5" width="12" height="12" rx="2.5" fill="none" stroke="#EDB63F" stroke-width="2"/>
+          <rect x="38" y="-5" width="12" height="12" rx="2.5" fill="none" stroke="#EDB63F" stroke-width="2"/>
+        </g>
+        <g transform="translate(26, 12)">
+          <circle cx="0" cy="0" r="16" fill="url(#fireflyGlow)"/>
+          <path d="M-2 -3 C-10 -10, -16 -4, -12 3 C-9 7, -3 4, -2 0 Z" fill="#DCE5D4" fill-opacity="0.3" stroke="#DCE5D4" stroke-width="1.2" stroke-linecap="round"/>
+          <path d="M2 -3 C10 -10, 16 -4, 12 3 C9 7, 3 4, 2 0 Z" fill="#DCE5D4" fill-opacity="0.3" stroke="#DCE5D4" stroke-width="1.2" stroke-linecap="round"/>
+          <ellipse cx="0" cy="-3" rx="2.5" ry="3.5" fill="#DCE5D4"/>
+          <circle cx="0" cy="4" r="5" fill="#EDB63F"/>
+          <circle cx="0" cy="4" r="2" fill="#FFF4CC"/>
+        </g>
+      </g>
+    </svg>
+    <div class="brand-text">Guia de Consulta do Firefly<small>Uma canção da Relva e da Selva</small></div>
+  </div>
+  <div class="tools">
+    <input class="search" type="search" placeholder="Buscar regra (tecla /)" aria-label="Buscar no guia" autocomplete="off">
+    <button class="btn" data-act="theme" type="button" aria-label="Alternar tema">Escuro</button>
+  </div>
+  <nav aria-label="Capítulos"><i class="glider"></i><ol><li class="ch" data-target="c1-o-essencial-em-uma-pagina"><a href="#c1-o-essencial-em-uma-pagina"><span class="n">1</span>O Essencial em Uma Página</a></li><li class="ch" data-target="c2-glossario-rapido"><a href="#c2-glossario-rapido"><span class="n">2</span>Glossário Rápido</a></li><li class="ch" data-target="c3-a-rolagem-de-acao"><a href="#c3-a-rolagem-de-acao"><span class="n">3</span>A Rolagem de Ação</a><ul><li><a href="#c3-a-rolagem-de-acao-quando-rolar">Quando rolar</a></li><li><a href="#c3-a-rolagem-de-acao-1-montar-a-pool">1. Montar a pool</a></li><li><a href="#c3-a-rolagem-de-acao-2-ler-os-dados">2. Ler os dados</a></li><li><a href="#c3-a-rolagem-de-acao-3-doubles-e-twists">3. Doubles e Twists</a></li><li><a href="#c3-a-rolagem-de-acao-4-cut-perder-dados">4. Cut (perder dados)</a></li><li><a href="#c3-a-rolagem-de-acao-5-impact-intensidade">5. Impact (intensidade)</a></li><li><a href="#c3-a-rolagem-de-acao-6-ajuda-entre-tripulantes">6. Ajuda entre tripulantes</a></li></ul></li><li class="ch" data-target="c4-tracks-as-fileiras-de-caixas"><a href="#c4-tracks-as-fileiras-de-caixas"><span class="n">4</span>Tracks (as fileiras de caixas)</a><ul><li><a href="#c4-tracks-as-fileiras-de-caixas-abertas-escondidas-e-secretas">Abertas, escondidas e secretas</a></li></ul></li><li class="ch" data-target="c5-foco-ganchos-e-arcos"><a href="#c5-foco-ganchos-e-arcos"><span class="n">5</span>Foco, Ganchos e Arcos</a></li><li class="ch" data-target="c6-os-numeros-do-personagem"><a href="#c6-os-numeros-do-personagem"><span class="n">6</span>Os Números do Personagem</a><ul><li><a href="#c6-os-numeros-do-personagem-edges-1d6-quando-a-abordagem-combina">Edges (1d6 quando a abordagem combina)</a></li><li><a href="#c6-os-numeros-do-personagem-skills-rank-1-a-3-dao-d6-iguais-ao-rank">Skills (rank 1 a 3, dão d6 iguais ao rank)</a></li><li><a href="#c6-os-numeros-do-personagem-languages-rank-1-a-3-com-nome">Languages (rank 1 a 3, com nome)</a></li></ul></li><li class="ch" data-target="c7-aspectos"><a href="#c7-aspectos"><span class="n">7</span>Aspectos</a><ul><li><a href="#c7-aspectos-dano-em-aspecto">Dano em aspecto</a></li><li><a href="#c7-aspectos-injuries-e-benefits">Injuries e benefits</a></li><li><a href="#c7-aspectos-desenvolver-um-aspecto">Desenvolver um aspecto</a></li></ul></li><li class="ch" data-target="c8-recursos"><a href="#c8-recursos"><span class="n">8</span>Recursos</a><ul><li><a href="#c8-recursos-whispers-so-existem-em-uma-mente-por-vez">Whispers (só existem em uma mente por vez)</a></li><li><a href="#c8-recursos-tags">Tags</a></li><li><a href="#c8-recursos-cargo">Cargo</a></li><li><a href="#c8-recursos-scratch">Scratch</a></li></ul></li><li class="ch" data-target="c9-cenas-exploracao-e-interacao"><a href="#c9-cenas-exploracao-e-interacao"><span class="n">9</span>Cenas: Exploração e Interação</a><ul><li><a href="#c9-cenas-exploracao-e-interacao-exploracao">Exploração</a></li><li><a href="#c9-cenas-exploracao-e-interacao-coletar-recursos-em-cena">Coletar recursos em cena</a></li><li><a href="#c9-cenas-exploracao-e-interacao-interacao">Interação</a></li></ul></li><li class="ch" data-target="c10-combate"><a href="#c10-combate"><span class="n">10</span>Combate</a><ul><li><a href="#c10-combate-as-regras-de-ouro">As Regras de Ouro</a></li><li><a href="#c10-combate-antes-da-briga">Antes da briga</a></li><li><a href="#c10-combate-foco-em-combate">Foco em combate</a></li><li><a href="#c10-combate-alcance">Alcance</a></li><li><a href="#c10-combate-dano">Dano</a></li><li><a href="#c10-combate-resultados-de-ataque-e-defesa">Resultados de ataque e defesa</a></li><li><a href="#c10-combate-os-12-tipos-de-dano">Os 12 tipos de dano</a></li><li><a href="#c10-combate-resistencia-fraqueza-e-imunidade">Resistência, fraqueza e imunidade</a></li><li><a href="#c10-combate-morte">Morte</a></li></ul></li><li class="ch" data-target="c11-montagens"><a href="#c11-montagens"><span class="n">11</span>Montagens</a><ul><li><a href="#c11-montagens-tipos-de-tarefa">Tipos de tarefa</a></li><li><a href="#c11-montagens-projetos">Projetos</a></li><li><a href="#c11-montagens-montagens-longas">Montagens longas</a></li></ul></li><li class="ch" data-target="c12-jornadas"><a href="#c12-jornadas"><span class="n">12</span>Jornadas</a><ul><li><a href="#c12-jornadas-sequencia">Sequência</a></li><li><a href="#c12-jornadas-partida">Partida</a></li><li><a href="#c12-jornadas-no-leme-at-the-helm">No leme (At the Helm)</a></li><li><a href="#c12-jornadas-de-vigia-on-watch">De vigia (On Watch)</a></li><li><a href="#c12-jornadas-outras-estacoes">Outras estações</a></li><li><a href="#c12-jornadas-encontros">Encontros</a></li><li><a href="#c12-jornadas-chegada">Chegada</a></li></ul></li><li class="ch" data-target="c13-o-navio"><a href="#c13-o-navio"><span class="n">13</span>O Navio</a><ul><li><a href="#c13-o-navio-ratings-cada-uma-comeca-com-1-caixa">Ratings (cada uma começa com 1 caixa)</a></li><li><a href="#c13-o-navio-rolagem-de-ratings">Rolagem de ratings</a></li><li><a href="#c13-o-navio-dano-ao-navio">Dano ao navio</a></li><li><a href="#c13-o-navio-stakes">Stakes</a></li><li><a href="#c13-o-navio-design">Design</a></li><li><a href="#c13-o-navio-fittings">Fittings</a></li><li><a href="#c13-o-navio-undercrew">Undercrew</a></li><li><a href="#c13-o-navio-reputation">Reputation</a></li></ul></li><li class="ch" data-target="c14-mires-drives-e-milestones"><a href="#c14-mires-drives-e-milestones"><span class="n">14</span>Mires, Drives e Milestones</a><ul><li><a href="#c14-mires-drives-e-milestones-mires">Mires</a></li><li><a href="#c14-mires-drives-e-milestones-drives">Drives</a></li><li><a href="#c14-mires-drives-e-milestones-milestones">Milestones</a></li></ul></li><li class="ch" data-target="c15-caixa-de-ferramentas-do-firefly"><a href="#c15-caixa-de-ferramentas-do-firefly"><span class="n">15</span>Caixa de Ferramentas do Firefly</a><ul><li><a href="#c15-caixa-de-ferramentas-do-firefly-consequencias">Consequências</a></li><li><a href="#c15-caixa-de-ferramentas-do-firefly-niveis-de-dano">Níveis de dano</a></li><li><a href="#c15-caixa-de-ferramentas-do-firefly-recompensas">Recompensas</a></li><li><a href="#c15-caixa-de-ferramentas-do-firefly-ritmo-e-dosagem">Ritmo e dosagem</a></li></ul></li><li class="ch" data-target="c16-anexo-da-mesa"><a href="#c16-anexo-da-mesa"><span class="n">16</span>Anexo da Mesa</a><ul><li><a href="#c16-anexo-da-mesa-the-ember-vixen">The Ember Vixen</a></li><li><a href="#c16-anexo-da-mesa-a-tripulacao">A Tripulação</a></li><li><a href="#c16-anexo-da-mesa-regras-da-casa">Regras da casa</a></li><li><a href="#c16-anexo-da-mesa-notas-da-sessao">Notas da sessão</a></li></ul></li></ol></nav>
+</aside>
+<div class="scrim"></div>
+<main>
+<div class="wrap">
+  <header class="hero" id="topo">
+    <div class="flies" aria-hidden="true"></div>
+    <h1 class="rise" style="--i:0">Guia de Consulta do Firefly</h1>
+    <p class="sub rise" style="--i:1">Uma canção da Relva e da Selva · The Wildsea · Mesa do IFBA</p>
+    <blockquote class="rise" style="--i:2">Todo navio precisa de alguém que enxergue no escuro. Este guia é o seu vaga-lume: acenda, consulte, siga em frente. O mar não espera ninguém folhear o livro.</blockquote>
+    <p class="rise" style="--i:3"><strong>Como usar:</strong> o sumário abaixo leva direto a cada regra, e a busca encontra qualquer termo em português ou inglês. O capítulo 1 cabe numa página e resolve a maior parte das dúvidas durante a sessão. O resto é consulta. As tracks desenhadas no texto são clicáveis: toque para marcar, de novo para burn, e de novo para limpar.</p>
+    <p class="rise" style="--i:4">Termos em inglês foram mantidos porque são os nomes que aparecem no livro e nas fichas, mas cada um vem explicado em português. Tudo aqui é baseado no <em>Book of Rules</em> (1ª edição). Onde algo é regra da casa, o guia avisa.</p>
+  </header>
+  <div class="tocbox" id="sumario"><h2>Sumário</h2><ol><li><a class="big" href="#c1-o-essencial-em-uma-pagina"><span class="n">1</span>O Essencial em Uma Página</a></li><li><a class="big" href="#c2-glossario-rapido"><span class="n">2</span>Glossário Rápido</a></li><li><a class="big" href="#c3-a-rolagem-de-acao"><span class="n">3</span>A Rolagem de Ação</a><ul><li><a href="#c3-a-rolagem-de-acao-quando-rolar">Quando rolar</a></li><li><a href="#c3-a-rolagem-de-acao-1-montar-a-pool">1. Montar a pool</a></li><li><a href="#c3-a-rolagem-de-acao-2-ler-os-dados">2. Ler os dados</a></li><li><a href="#c3-a-rolagem-de-acao-3-doubles-e-twists">3. Doubles e Twists</a></li><li><a href="#c3-a-rolagem-de-acao-4-cut-perder-dados">4. Cut (perder dados)</a></li><li><a href="#c3-a-rolagem-de-acao-5-impact-intensidade">5. Impact (intensidade)</a></li><li><a href="#c3-a-rolagem-de-acao-6-ajuda-entre-tripulantes">6. Ajuda entre tripulantes</a></li></ul></li><li><a class="big" href="#c4-tracks-as-fileiras-de-caixas"><span class="n">4</span>Tracks (as fileiras de caixas)</a><ul><li><a href="#c4-tracks-as-fileiras-de-caixas-abertas-escondidas-e-secretas">Abertas, escondidas e secretas</a></li></ul></li><li><a class="big" href="#c5-foco-ganchos-e-arcos"><span class="n">5</span>Foco, Ganchos e Arcos</a></li><li><a class="big" href="#c6-os-numeros-do-personagem"><span class="n">6</span>Os Números do Personagem</a><ul><li><a href="#c6-os-numeros-do-personagem-edges-1d6-quando-a-abordagem-combina">Edges (1d6 quando a abordagem combina)</a></li><li><a href="#c6-os-numeros-do-personagem-skills-rank-1-a-3-dao-d6-iguais-ao-rank">Skills (rank 1 a 3, dão d6 iguais ao rank)</a></li><li><a href="#c6-os-numeros-do-personagem-languages-rank-1-a-3-com-nome">Languages (rank 1 a 3, com nome)</a></li></ul></li><li><a class="big" href="#c7-aspectos"><span class="n">7</span>Aspectos</a><ul><li><a href="#c7-aspectos-dano-em-aspecto">Dano em aspecto</a></li><li><a href="#c7-aspectos-injuries-e-benefits">Injuries e benefits</a></li><li><a href="#c7-aspectos-desenvolver-um-aspecto">Desenvolver um aspecto</a></li></ul></li><li><a class="big" href="#c8-recursos"><span class="n">8</span>Recursos</a><ul><li><a href="#c8-recursos-whispers-so-existem-em-uma-mente-por-vez">Whispers (só existem em uma mente por vez)</a></li><li><a href="#c8-recursos-tags">Tags</a></li><li><a href="#c8-recursos-cargo">Cargo</a></li><li><a href="#c8-recursos-scratch">Scratch</a></li></ul></li><li><a class="big" href="#c9-cenas-exploracao-e-interacao"><span class="n">9</span>Cenas: Exploração e Interação</a><ul><li><a href="#c9-cenas-exploracao-e-interacao-exploracao">Exploração</a></li><li><a href="#c9-cenas-exploracao-e-interacao-coletar-recursos-em-cena">Coletar recursos em cena</a></li><li><a href="#c9-cenas-exploracao-e-interacao-interacao">Interação</a></li></ul></li><li><a class="big" href="#c10-combate"><span class="n">10</span>Combate</a><ul><li><a href="#c10-combate-as-regras-de-ouro">As Regras de Ouro</a></li><li><a href="#c10-combate-antes-da-briga">Antes da briga</a></li><li><a href="#c10-combate-foco-em-combate">Foco em combate</a></li><li><a href="#c10-combate-alcance">Alcance</a></li><li><a href="#c10-combate-dano">Dano</a></li><li><a href="#c10-combate-resultados-de-ataque-e-defesa">Resultados de ataque e defesa</a></li><li><a href="#c10-combate-os-12-tipos-de-dano">Os 12 tipos de dano</a></li><li><a href="#c10-combate-resistencia-fraqueza-e-imunidade">Resistência, fraqueza e imunidade</a></li><li><a href="#c10-combate-morte">Morte</a></li></ul></li><li><a class="big" href="#c11-montagens"><span class="n">11</span>Montagens</a><ul><li><a href="#c11-montagens-tipos-de-tarefa">Tipos de tarefa</a></li><li><a href="#c11-montagens-projetos">Projetos</a></li><li><a href="#c11-montagens-montagens-longas">Montagens longas</a></li></ul></li><li><a class="big" href="#c12-jornadas"><span class="n">12</span>Jornadas</a><ul><li><a href="#c12-jornadas-sequencia">Sequência</a></li><li><a href="#c12-jornadas-partida">Partida</a></li><li><a href="#c12-jornadas-no-leme-at-the-helm">No leme (At the Helm)</a></li><li><a href="#c12-jornadas-de-vigia-on-watch">De vigia (On Watch)</a></li><li><a href="#c12-jornadas-outras-estacoes">Outras estações</a></li><li><a href="#c12-jornadas-encontros">Encontros</a></li><li><a href="#c12-jornadas-chegada">Chegada</a></li></ul></li><li><a class="big" href="#c13-o-navio"><span class="n">13</span>O Navio</a><ul><li><a href="#c13-o-navio-ratings-cada-uma-comeca-com-1-caixa">Ratings (cada uma começa com 1 caixa)</a></li><li><a href="#c13-o-navio-rolagem-de-ratings">Rolagem de ratings</a></li><li><a href="#c13-o-navio-dano-ao-navio">Dano ao navio</a></li><li><a href="#c13-o-navio-stakes">Stakes</a></li><li><a href="#c13-o-navio-design">Design</a></li><li><a href="#c13-o-navio-fittings">Fittings</a></li><li><a href="#c13-o-navio-undercrew">Undercrew</a></li><li><a href="#c13-o-navio-reputation">Reputation</a></li></ul></li><li><a class="big" href="#c14-mires-drives-e-milestones"><span class="n">14</span>Mires, Drives e Milestones</a><ul><li><a href="#c14-mires-drives-e-milestones-mires">Mires</a></li><li><a href="#c14-mires-drives-e-milestones-drives">Drives</a></li><li><a href="#c14-mires-drives-e-milestones-milestones">Milestones</a></li></ul></li><li><a class="big" href="#c15-caixa-de-ferramentas-do-firefly"><span class="n">15</span>Caixa de Ferramentas do Firefly</a><ul><li><a href="#c15-caixa-de-ferramentas-do-firefly-consequencias">Consequências</a></li><li><a href="#c15-caixa-de-ferramentas-do-firefly-niveis-de-dano">Níveis de dano</a></li><li><a href="#c15-caixa-de-ferramentas-do-firefly-recompensas">Recompensas</a></li><li><a href="#c15-caixa-de-ferramentas-do-firefly-ritmo-e-dosagem">Ritmo e dosagem</a></li></ul></li><li><a class="big" href="#c16-anexo-da-mesa"><span class="n">16</span>Anexo da Mesa</a><ul><li><a href="#c16-anexo-da-mesa-the-ember-vixen">The Ember Vixen</a></li><li><a href="#c16-anexo-da-mesa-a-tripulacao">A Tripulação</a></li><li><a href="#c16-anexo-da-mesa-regras-da-casa">Regras da casa</a></li><li><a href="#c16-anexo-da-mesa-notas-da-sessao">Notas da sessão</a></li></ul></li></ol></div>
+  <section class="chapter" id="c1-o-essencial-em-uma-pagina"><h2><a class="anc" href="#c1-o-essencial-em-uma-pagina" aria-label="Link para este capítulo">#</a><span class="n">1</span><span class="t">O Essencial em Uma Página</span></h2><p class="epi">Quando o caos bater, volte aqui.</p>
+<p><strong>A conversa vem primeiro.</strong> Regras entram para focar a conversa, não para pará-la. Se a ação é simples e segura, é só descrever e seguir. Só se rola quando a ação é <strong>difícil, perigosa ou dramática</strong>.</p>
+<p><strong>A rolagem em uma linha.</strong> Pool = <strong>1d6 de edge</strong> + <strong>dados iguais ao rank de skill ou idioma</strong> (1 a 3) + <strong>1d6 de vantagem</strong> (às vezes 2d6). Máximo de seis dados. Rola tudo e lê <strong>só o maior</strong>.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Maior dado</th>
+<th>Resultado</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>6</td>
+<td><strong>Triumph</strong></td>
+<td>Sucesso limpo</td>
+</tr>
+<tr>
+<td>4 ou 5</td>
+<td><strong>Conflict</strong></td>
+<td>Sucesso com custo</td>
+</tr>
+<tr>
+<td>1, 2 ou 3</td>
+<td><strong>Disaster</strong></td>
+<td>Falha, com complicação</td>
+</tr>
+<tr>
+<td>2+ dados iguais</td>
+<td><strong>Doubles</strong></td>
+<td>Twist: algo extra e inesperado (qualquer jogador propõe, o Firefly decide)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Cut</strong> tira os dados mais altos depois da rolagem. <strong>Impact</strong> diz o tamanho do efeito (baixo, normal, alto, massivo).</p>
+<p><strong>Combate.</strong> Não há iniciativa: o <em>foco</em> passa de um para outro. <strong>Inimigos não rolam</strong>: o Firefly declara o ataque e o jogador rola a reação. Atacar com arma de longo alcance (LR) de perto, ou de curto alcance (CQ) de longe, dá <strong>cut 1</strong>.</p>
+<p><strong>Dano marca caixas em aspectos.</strong> O jogador escolhe qual aspecto recebe o dano. Dano que excede a track vira injury ou burn.</p>
+<p><strong>Mire e drive.</strong> Mire é desgaste mental (corta dados ao agir contra ela). Drive é meta (avançar nela dá whisper, limpa mire ou dá milestone).</p>
+<p><strong>Milestone</strong> é um bilhete: vira projeto em montagem e melhora o personagem.</p>
+<p><strong>Navio.</strong> Rola-se a <em>rating</em> com dados iguais às caixas <strong>não marcadas</strong>: 6 passa limpo, 4 ou 5 passa mas marca dano, 1 a 3 falha e marca dano.</p>
+<p><strong>Morte</strong> é decisão narrativa, nunca mecânica. Ninguém morre antes de estar pronto.</p></section><section class="chapter" id="c2-glossario-rapido"><h2><a class="anc" href="#c2-glossario-rapido" aria-label="Link para este capítulo">#</a><span class="n">2</span><span class="t">Glossário Rápido</span></h2><p class="epi">Quase tudo no mar tem nome próprio. Aqui vai a tradução do essencial.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Termo</th>
+<th>Em português</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Firefly</strong></td>
+<td>O mestre. Guia a tripulação como os vaga-lumes guiam navios</td>
+</tr>
+<tr>
+<td><strong>Crew / Tripulação</strong></td>
+<td>Os personagens dos jogadores</td>
+</tr>
+<tr>
+<td><strong>Wildsea / ondas (waves)</strong></td>
+<td>O mar de árvores e vegetação que cobre o mundo</td>
+</tr>
+<tr>
+<td><strong>Edge</strong></td>
+<td>Ponto forte geral do personagem (1d6)</td>
+</tr>
+<tr>
+<td><strong>Skill</strong></td>
+<td>Habilidade treinada (rank 1 a 3)</td>
+</tr>
+<tr>
+<td><strong>Aspect</strong></td>
+<td>Traço, equipamento ou companheiro com track própria. Funciona como "vida"</td>
+</tr>
+<tr>
+<td><strong>Track</strong></td>
+<td>Fileira de caixas que se marca para medir algo</td>
+</tr>
+<tr>
+<td><strong>Burn</strong></td>
+<td>Marca grave, difícil de limpar</td>
+</tr>
+<tr>
+<td><strong>Impact</strong></td>
+<td>Intensidade do efeito de uma ação</td>
+</tr>
+<tr>
+<td><strong>Cut</strong></td>
+<td>Perder os dados mais altos</td>
+</tr>
+<tr>
+<td><strong>Twist</strong></td>
+<td>Algo extra e inesperado, vindo de <em>doubles</em></td>
+</tr>
+<tr>
+<td><strong>Focus (foco)</strong></td>
+<td>O "holofote" narrativo: quem está agindo agora</td>
+</tr>
+<tr>
+<td><strong>Hook</strong></td>
+<td>Gancho de história oferecido pelo Firefly</td>
+</tr>
+<tr>
+<td><strong>Arc</strong></td>
+<td>História grande que atravessa várias sessões</td>
+</tr>
+<tr>
+<td><strong>Resource</strong></td>
+<td>Salvage, specimen, whisper ou chart</td>
+</tr>
+<tr>
+<td><strong>Tag</strong></td>
+<td>Rótulo que muda o uso de um recurso (Sturdy, Rotten...)</td>
+</tr>
+<tr>
+<td><strong>Cargo</strong></td>
+<td>Recurso gigante, vale como "super-recurso"</td>
+</tr>
+<tr>
+<td><strong>Mire / Drive</strong></td>
+<td>Desgaste mental / meta pessoal</td>
+</tr>
+<tr>
+<td><strong>Milestone</strong></td>
+<td>Marco que se gasta para evoluir</td>
+</tr>
+<tr>
+<td><strong>Montage</strong></td>
+<td>Cena de tempo condensado, cada um faz uma <em>task</em></td>
+</tr>
+<tr>
+<td><strong>Journey</strong></td>
+<td>Viagem de navio</td>
+</tr>
+<tr>
+<td><strong>Rating</strong></td>
+<td>Atributo do navio (Armour, Seals, Speed, Saws, Stealth, Tilt)</td>
+</tr>
+<tr>
+<td><strong>Stake</strong></td>
+<td>Moeda de construção do navio</td>
+</tr>
+<tr>
+<td><strong>Undercrew</strong></td>
+<td>NPCs do navio: officers, gangs, packs</td>
+</tr>
+<tr>
+<td><strong>CQ / LR</strong></td>
+<td>Close Quarters (corpo a corpo) / Long Range (longo alcance)</td>
+</tr>
+<tr>
+<td><strong>Reach</strong></td>
+<td>Região do mundo, com facções e locais próprios</td>
+</tr>
+<tr>
+<td><strong>Scratch</strong></td>
+<td>Trocados: sementes, fragmentos, asas de insetos. Não se anota</td>
+</tr>
+</tbody>
+</table></div></section><section class="chapter" id="c3-a-rolagem-de-acao"><h2><a class="anc" href="#c3-a-rolagem-de-acao" aria-label="Link para este capítulo">#</a><span class="n">3</span><span class="t">A Rolagem de Ação</span></h2><p class="epi">Dizer o que se quer fazer já é metade da rolagem.</p>
+<h3 id="c3-a-rolagem-de-acao-quando-rolar"><a class="anc" href="#c3-a-rolagem-de-acao-quando-rolar" aria-label="Link para esta seção">#</a>Quando rolar</h3>
+<p>A maioria das ações é livre: basta declarar. O Firefly pede <strong>action roll</strong> quando a ação é <strong>difícil, perigosa ou dramática</strong>. O livro chama o processo de quatro etapas: montar a pool, descrever a ação, rolar e ler, e jogar o resultado.</p>
+<h3 id="c3-a-rolagem-de-acao-1-montar-a-pool"><a class="anc" href="#c3-a-rolagem-de-acao-1-montar-a-pool" aria-label="Link para esta seção">#</a>1. Montar a pool</h3>
+<p><strong>Pool = Edge (1d6) + Skill ou Language (até 3d6) + Advantage (até 2d6)</strong></p>
+<ul>
+<li>Vale <strong>um</strong> edge e <strong>uma</strong> skill ou idioma por rolagem.</li>
+<li><strong>Vantagem</strong> é qualquer coisa a favor: um aspecto (pelo nome ou pela descrição), um recurso, o ambiente, um ponto de interesse, um colega ajudando. Normalmente dá 1d6. Se houver muitas fontes distintas, o Firefly pode liberar 2d6.</li>
+<li><strong>Sem nada para montar a pool:</strong> rola 1d6, e triumph vale como conflict.</li>
+<li>Descrever <strong>como</strong> se faz muda o resultado. "Abro a porta devagar" e "chuto a porta" são rolagens diferentes.</li>
+<li>Ter ou não ter uma skill não decide se você <em>pode</em> tentar. Só melhora as chances. Dá para usar uma skill de forma criativa em outra situação, e o Firefly pode aplicar cut ou reduzir o impact se a ligação for forçada.</li>
+</ul>
+<h3 id="c3-a-rolagem-de-acao-2-ler-os-dados"><a class="anc" href="#c3-a-rolagem-de-acao-2-ler-os-dados" aria-label="Link para esta seção">#</a>2. Ler os dados</h3>
+<p>Rola tudo junto e lê o <strong>maior número</strong>.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Resultado</th>
+<th>Em ações normais</th>
+<th>Se estiver afetando uma track</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>6, Triumph</strong></td>
+<td>Sucesso total, sem custo</td>
+<td>Marca ou limpa uma caixa</td>
+</tr>
+<tr>
+<td><strong>4 ou 5, Conflict</strong></td>
+<td>Sucesso com custo (dano, perda de recurso, complicação)</td>
+<td>Normalmente ainda marca ou limpa</td>
+</tr>
+<tr>
+<td><strong>1 a 3, Disaster</strong></td>
+<td>Falha com complicação</td>
+<td>Normalmente não marca nem limpa</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="c3-a-rolagem-de-acao-3-doubles-e-twists"><a class="anc" href="#c3-a-rolagem-de-acao-3-doubles-e-twists" aria-label="Link para esta seção">#</a>3. Doubles e Twists</h3>
+<p>Se <strong>dois ou mais dados</strong> saírem iguais (o valor não importa), há um <strong>twist</strong>: um acréscimo inesperado, em geral pequeno e às vezes útil. O twist <strong>não substitui</strong> o resultado: um disaster com twist continua sendo disaster, só que com um extra.</p>
+<ul>
+<li><strong>Qualquer jogador</strong> pode sugerir o twist. O <strong>Firefly decide</strong>, e costuma consultar o jogador que rolou se afetar o passado dele.</li>
+<li><strong>Limites:</strong> o twist nunca anula o resultado da rolagem e nunca obriga um jogador a aceitar algo sobre o próprio personagem que ele não planejou.</li>
+<li>Em combate, doubles na defesa podem virar <strong>counter</strong> (1 marca de dano no atacante, se estiver ao alcance). No ataque, podem virar twist ou <strong>critical</strong> (aumenta o impact).</li>
+</ul>
+<h3 id="c3-a-rolagem-de-acao-4-cut-perder-dados"><a class="anc" href="#c3-a-rolagem-de-acao-4-cut-perder-dados" aria-label="Link para esta seção">#</a>4. Cut (perder dados)</h3>
+<p>Depois da rolagem, <strong>retire os dados mais altos</strong> conforme o cut. Exemplo do livro: 1, 5, 5, 6 dá 6 com doubles. Com cut 2, saem o 6 e um 5: sobra 5 (conflict), sem doubles.</p>
+<ul>
+<li><strong>Cut por dificuldade:</strong> o Firefly avisa <em>antes</em> da rolagem. É a chance de mudar de abordagem.</li>
+<li><strong>Cut por precisão:</strong> em combate, <strong>cut 1</strong> voluntário para mirar numa parte específica (negar habilidades do alvo ou explorar ponto fraco). Pedir antes de rolar.</li>
+<li><strong>Cut por impact:</strong> <strong>cut 1</strong> voluntário para aumentar o impact. Pedir antes de rolar.</li>
+</ul>
+<h3 id="c3-a-rolagem-de-acao-5-impact-intensidade"><a class="anc" href="#c3-a-rolagem-de-acao-5-impact-intensidade" aria-label="Link para esta seção">#</a>5. Impact (intensidade)</h3>
+<p>Quatro níveis: <strong>baixo, normal, alto, massivo</strong>. Em tracks:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Impact</th>
+<th>Efeito na track</th>
+<th>Em uma track de 4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Normal</td>
+<td>Marca 1 caixa</td>
+<td><span class="track" role="group" aria-label="Track de 4 caixas" data-init="m---"><button type="button" class="b m" aria-label="Caixa 1 de 4, marcada"></button><i class="ln"></i><button type="button" class="b " aria-label="Caixa 2 de 4, vazia"></button><i class="ln"></i><button type="button" class="b " aria-label="Caixa 3 de 4, vazia"></button><i class="ln"></i><button type="button" class="b " aria-label="Caixa 4 de 4, vazia"></button></span></td>
+</tr>
+<tr>
+<td>Alto</td>
+<td>Marca 2 caixas</td>
+<td><span class="track" role="group" aria-label="Track de 4 caixas" data-init="mm--"><button type="button" class="b m" aria-label="Caixa 1 de 4, marcada"></button><i class="ln"></i><button type="button" class="b m" aria-label="Caixa 2 de 4, marcada"></button><i class="ln"></i><button type="button" class="b " aria-label="Caixa 3 de 4, vazia"></button><i class="ln"></i><button type="button" class="b " aria-label="Caixa 4 de 4, vazia"></button></span></td>
+</tr>
+<tr>
+<td>Massivo</td>
+<td>Marca todas as caixas</td>
+<td><span class="track" role="group" aria-label="Track de 4 caixas" data-init="mmmm"><button type="button" class="b m" aria-label="Caixa 1 de 4, marcada"></button><i class="ln"></i><button type="button" class="b m" aria-label="Caixa 2 de 4, marcada"></button><i class="ln"></i><button type="button" class="b m" aria-label="Caixa 3 de 4, marcada"></button><i class="ln"></i><button type="button" class="b m" aria-label="Caixa 4 de 4, marcada"></button></span></td>
+</tr>
+<tr>
+<td>Baixo</td>
+<td>Menos do que o normal (por exemplo, nada ou uma caixa a menos)</td>
+<td><span class="track" role="group" aria-label="Track de 4 caixas" data-init="----"><button type="button" class="b " aria-label="Caixa 1 de 4, vazia"></button><i class="ln"></i><button type="button" class="b " aria-label="Caixa 2 de 4, vazia"></button><i class="ln"></i><button type="button" class="b " aria-label="Caixa 3 de 4, vazia"></button><i class="ln"></i><button type="button" class="b " aria-label="Caixa 4 de 4, vazia"></button></span></td>
+</tr>
+</tbody>
+</table></div>
+<p>O Firefly decide o impact conforme a abordagem. Atacar alguém desprevenido pode subir um nível. Atacar alguém que está segurando sua arma pode baixar.</p>
+<h3 id="c3-a-rolagem-de-acao-6-ajuda-entre-tripulantes"><a class="anc" href="#c3-a-rolagem-de-acao-6-ajuda-entre-tripulantes" aria-label="Link para esta seção">#</a>6. Ajuda entre tripulantes</h3>
+<p>Dois personagens podem dividir uma ação. Um oferece o edge e as vantagens, o outro oferece os dados da skill. <strong>Os dois sofrem as consequências</strong> de um conflict ou disaster.</p></section><section class="chapter" id="c4-tracks-as-fileiras-de-caixas"><h2><a class="anc" href="#c4-tracks-as-fileiras-de-caixas" aria-label="Link para este capítulo">#</a><span class="n">4</span><span class="t">Tracks (as fileiras de caixas)</span></h2><p class="epi">Se algo se mede no mar, mede-se em caixas.</p>
+<p>Uma <strong>track</strong> é uma fileira de caixas ou círculos que mede progresso até um evento, uma conquista ou um perigo. Serve para a condição do equipamento, o avanço numa viagem, a confiança de um NPC, e muito mais. O nome da track deve ser óbvio de relance, e o tamanho já informa quantas marcas faltam.</p>
+<p>No livro, a track de exemplo é o <strong>Festival of Hives</strong>, com 3 caixas. O nome diz o que ela conta, e o tamanho diz quantas marcas faltam. <strong>Clique nas caixas para marcar</strong> (vazia, marcada, burn):</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Estado</th>
+<th>Track</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Recém-criada, nada marcado</td>
+<td><span class="track" role="group" aria-label="Track de 3 caixas" data-init="---"><button type="button" class="b " aria-label="Caixa 1 de 3, vazia"></button><i class="ln"></i><button type="button" class="b " aria-label="Caixa 2 de 3, vazia"></button><i class="ln"></i><button type="button" class="b " aria-label="Caixa 3 de 3, vazia"></button></span></td>
+</tr>
+<tr>
+<td>O sol se pôs uma vez</td>
+<td><span class="track" role="group" aria-label="Track de 3 caixas" data-init="m--"><button type="button" class="b m" aria-label="Caixa 1 de 3, marcada"></button><i class="ln"></i><button type="button" class="b " aria-label="Caixa 2 de 3, vazia"></button><i class="ln"></i><button type="button" class="b " aria-label="Caixa 3 de 3, vazia"></button></span></td>
+</tr>
+<tr>
+<td>Cheia: o festival começa</td>
+<td><span class="track" role="group" aria-label="Track de 3 caixas" data-init="mmm"><button type="button" class="b m" aria-label="Caixa 1 de 3, marcada"></button><i class="ln"></i><button type="button" class="b m" aria-label="Caixa 2 de 3, marcada"></button><i class="ln"></i><button type="button" class="b m" aria-label="Caixa 3 de 3, marcada"></button></span></td>
+</tr>
+<tr>
+<td>Com um burn</td>
+<td><span class="track" role="group" aria-label="Track de 3 caixas" data-init="xm-"><button type="button" class="b x" aria-label="Caixa 1 de 3, burn"></button><i class="ln"></i><button type="button" class="b m" aria-label="Caixa 2 de 3, marcada"></button><i class="ln"></i><button type="button" class="b " aria-label="Caixa 3 de 3, vazia"></button></span></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Marcar:</strong> uma linha atravessando a caixa. Pode vir de ação do personagem, passagem do tempo, resultado de dado, decisão, uso de recurso, eventos do mundo ou avanço da história.</li>
+<li><strong>Limpar:</strong> remove uma marca. Curar um aspecto limpa dano.</li>
+<li><strong>Burn:</strong> marca especial, um X na caixa, que <strong>não se limpa sem esforço extra</strong> (sempre existe um jeito, mas nunca é fácil). Vem de eventos sérios, como a mordida de um leviatã na Armour do navio.</li>
+<li><strong>Impact em tracks:</strong> normal marca 1, alto marca 2, massivo marca todas.</li>
+</ul>
+<h3 id="c4-tracks-as-fileiras-de-caixas-abertas-escondidas-e-secretas"><a class="anc" href="#c4-tracks-as-fileiras-de-caixas-abertas-escondidas-e-secretas" aria-label="Link para esta seção">#</a>Abertas, escondidas e secretas</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Quem vê</th>
+<th>Uso</th>
+<th>Como aparece</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Aberta</strong></td>
+<td>Todos veem tamanho e marcas</td>
+<td>O padrão. Dá noção de quanto falta</td>
+<td><span class="track" role="group" aria-label="Track de 4 caixas" data-init="mm--"><button type="button" class="b m" aria-label="Caixa 1 de 4, marcada"></button><i class="ln"></i><button type="button" class="b m" aria-label="Caixa 2 de 4, marcada"></button><i class="ln"></i><button type="button" class="b " aria-label="Caixa 3 de 4, vazia"></button><i class="ln"></i><button type="button" class="b " aria-label="Caixa 4 de 4, vazia"></button></span></td>
+</tr>
+<tr>
+<td><strong>Escondida</strong></td>
+<td>Todos sabem que existe, ninguém vê tamanho nem marcas</td>
+<td>O Firefly dá dicas quando o fim se aproxima</td>
+<td><span class="track hid" role="group" aria-label="Track de 4 caixas" data-init="----"><span class="b q" aria-hidden="true"></span><i class="ln"></i><span class="b q" aria-hidden="true"></span><i class="ln"></i><span class="b q" aria-hidden="true"></span><i class="ln"></i><span class="b q" aria-hidden="true"></span></span></td>
+</tr>
+<tr>
+<td><strong>Secreta</strong></td>
+<td>Os jogadores nem sabem que existe</td>
+<td>Revela-se quando a última caixa é marcada. Boa para traições lentas e efeitos colaterais</td>
+<td>Não aparece</td>
+</tr>
+</tbody>
+</table></div></section><section class="chapter" id="c5-foco-ganchos-e-arcos"><h2><a class="anc" href="#c5-foco-ganchos-e-arcos" aria-label="Link para este capítulo">#</a><span class="n">5</span><span class="t">Foco, Ganchos e Arcos</span></h2><p class="epi">O mar tem muitos holofotes, mas só um acende por vez.</p>
+<p><strong>Foco</strong> é o holofote narrativo. Vai de personagem em personagem conforme a conversa. Quando você termina o que está fazendo, outro jogador pega o foco. O Firefly acompanha quem está ficando de fora e devolve o foco com uma pergunta ou uma reação.</p>
+<ul>
+<li><strong>Passar o foco:</strong> faça uma pergunta a outro tripulante ou envolva-o na sua ação.</li>
+<li><strong>Hijack (roubar o foco):</strong> algumas habilidades permitem tomar o foco de um oponente, aliado ou elemento do mundo. Se for de outro jogador, ele precisa <strong>concordar</strong>. Ao terminar, o foco <strong>volta</strong> ao que foi roubado.</li>
+</ul>
+<p><strong>Ganchos (hooks):</strong> o Firefly não entrega uma aventura pronta. Ele oferece trechos de informação ou oportunidade (um festival no porto, um acampamento recente num naufrágio, uma conversa entreouvida). Os jogadores escolhem quais seguir, quando e se vão. Não é preciso transformar tudo em aventura.</p>
+<p><strong>Arcos (arcs):</strong> ganchos grandes que atravessam várias sessões. Podem ser <strong>pré-definidos</strong> (o grupo combina o tema antes) ou <strong>emergentes</strong> (surgem sozinhos de pontas soltas). Em ambos, o foco é a tripulação: a história precisa importar para os personagens e interessar à mesa.</p></section><section class="chapter" id="c6-os-numeros-do-personagem"><h2><a class="anc" href="#c6-os-numeros-do-personagem" aria-label="Link para este capítulo">#</a><span class="n">6</span><span class="t">Os Números do Personagem</span></h2>
+<h3 id="c6-os-numeros-do-personagem-edges-1d6-quando-a-abordagem-combina"><a class="anc" href="#c6-os-numeros-do-personagem-edges-1d6-quando-a-abordagem-combina" aria-label="Link para esta seção">#</a>Edges (1d6 quando a abordagem combina)</h3>
+<p><em>Seu modo preferido de resolver problemas.</em></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Edge</th>
+<th>Em essência</th>
+<th>Brilha quando...</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Grace</strong></td>
+<td>Elegância, precisão, agilidade</td>
+<td>Esquivando, equilibrando, acrobacias, armas leves</td>
+</tr>
+<tr>
+<td><strong>Iron</strong></td>
+<td>Força, determinação, vontade</td>
+<td>Aguentando dano, mantendo a calma, impondo vontade, armas pesadas</td>
+</tr>
+<tr>
+<td><strong>Instinct</strong></td>
+<td>Sentidos, intuição, reação</td>
+<td>Reagindo ao inesperado, percebendo o ambiente, lidando com o estranho</td>
+</tr>
+<tr>
+<td><strong>Sharps</strong></td>
+<td>Lógica, esperteza, planejamento</td>
+<td>Resolvendo problemas, projetando coisas, vencendo no verbal</td>
+</tr>
+<tr>
+<td><strong>Teeth</strong></td>
+<td>Selvageria, paixão, destruição</td>
+<td>Intimidando, destruindo, ataques brutais, ignorando convenções</td>
+</tr>
+<tr>
+<td><strong>Tides</strong></td>
+<td>Exploração, aprendizado, saber</td>
+<td>Desvendando segredos, contando histórias, traçando rotas, pilotando</td>
+</tr>
+<tr>
+<td><strong>Veils</strong></td>
+<td>Sombras, segredos, discrição</td>
+<td>Passando despercebido, enganando, trair, manipular nos bastidores</td>
+</tr>
+</tbody>
+</table></div>
+<p>O edge também <em>sabora</em> a rolagem: coletar espécimes com Tides pode significar qualidade, com Veils pode significar sem perturbar a vida local. Se estiver perdido, olhe seus edges em busca de um ponto de partida.</p>
+<h3 id="c6-os-numeros-do-personagem-skills-rank-1-a-3-dao-d6-iguais-ao-rank"><a class="anc" href="#c6-os-numeros-do-personagem-skills-rank-1-a-3-dao-d6-iguais-ao-rank" aria-label="Link para esta seção">#</a>Skills (rank 1 a 3, dão d6 iguais ao rank)</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Skill</th>
+<th>Para que serve</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Brace</strong></td>
+<td>Defender, resistir, aguentar clima e exaustão, bloquear golpes</td>
+</tr>
+<tr>
+<td><strong>Break</strong></td>
+<td>Quebrar pedra, metal, estruturas, explosivos, martelos e punhos</td>
+</tr>
+<tr>
+<td><strong>Concoct</strong></td>
+<td>Poções, venenos, químicos, entender o crezzerin</td>
+</tr>
+<tr>
+<td><strong>Cook</strong></td>
+<td>Refeições, bebidas, benefícios culinários, preparar espécimes</td>
+</tr>
+<tr>
+<td><strong>Delve</strong></td>
+<td>Explorar ruínas do mundo antigo, armadilhas, passagens apertadas</td>
+</tr>
+<tr>
+<td><strong>Flourish</strong></td>
+<td>Showmanship, performance, charme, arte, presença</td>
+</tr>
+<tr>
+<td><strong>Hack</strong></td>
+<td>Abrir caminho na selva, lâminas e machados</td>
+</tr>
+<tr>
+<td><strong>Harvest</strong></td>
+<td>Coletar frutos, plantas, entender ciclos da natureza</td>
+</tr>
+<tr>
+<td><strong>Hunt</strong></td>
+<td>Rastrear, mirar de longe, caçar e extrair troféus</td>
+</tr>
+<tr>
+<td><strong>Outwit</strong></td>
+<td>Furtividade, disfarces, mentir com naturalidade</td>
+</tr>
+<tr>
+<td><strong>Rattle</strong></td>
+<td>Consertar, improvisar equipamento, ler esquemas</td>
+</tr>
+<tr>
+<td><strong>Scavenge</strong></td>
+<td>Achar salvage, avaliar o valor de objetos</td>
+</tr>
+<tr>
+<td><strong>Sense</strong></td>
+<td>Percepção, empatia, reação a ataques inesperados, detectar whispers</td>
+</tr>
+<tr>
+<td><strong>Study</strong></td>
+<td>Investigação, registro, criar cartas, notar detalhes</td>
+</tr>
+<tr>
+<td><strong>Sway</strong></td>
+<td>Convencer, influenciar, comandar multidões, ameaçar por inferência</td>
+</tr>
+<tr>
+<td><strong>Tend</strong></td>
+<td>Curar, cultivar, acalmar emoções e animais</td>
+</tr>
+<tr>
+<td><strong>Vault</strong></td>
+<td>Escalar, saltar, esquivar, planar</td>
+</tr>
+<tr>
+<td><strong>Wavewalk</strong></td>
+<td>Andar pelas ondas sem navio, balançar em cipós</td>
+</tr>
+</tbody>
+</table></div>
+<p>Não existem skills só de combate nem de magia. Qualquer skill pode ser virada para a violência ou para o estranho, conforme a abordagem do jogador.</p>
+<h3 id="c6-os-numeros-do-personagem-languages-rank-1-a-3-com-nome"><a class="anc" href="#c6-os-numeros-do-personagem-languages-rank-1-a-3-com-nome" aria-label="Link para esta seção">#</a>Languages (rank 1 a 3, com nome)</h3>
+<p>Rank 1 é <strong>smattering</strong> (frases simples), rank 2 é <strong>knowledge</strong> (conversa normal), rank 3 é <strong>fluency</strong> (domínio completo). Todo personagem começa com <strong>Low Sour</strong> em rank 3, a língua comum. Idiomas raramente exigem rolagem para conversar. Rola-se para <strong>cultura e lore</strong>, ou para lidar com dialetos muito diferentes. Um idioma pode substituir uma skill social em apuros, mas o Firefly provavelmente aplica cut ou reduz o impact.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Idioma</th>
+<th>Quem fala e que lore traz</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Low Sour</strong></td>
+<td>A língua comum, sem cultura própria</td>
+</tr>
+<tr>
+<td><strong>Chthonic</strong></td>
+<td>Antiga língua humana dos ardent, ritos e espíritos</td>
+</tr>
+<tr>
+<td><strong>Saprekk</strong></td>
+<td>Língua dos ektus: desertos, calor, ventos. Saber é sinal de respeito</td>
+</tr>
+<tr>
+<td><strong>Gaudimm</strong></td>
+<td>Língua química dos gau: cavernas, túneis, apodrecimento</td>
+</tr>
+<tr>
+<td><strong>Knock</strong></td>
+<td>Língua das colmeias tzelicrae: insetos e aracnídeos</td>
+</tr>
+<tr>
+<td><strong>Brasstongue</strong></td>
+<td>Língua dos mercadores: rotas de carga, negociação</td>
+</tr>
+<tr>
+<td><strong>Raka Spit</strong></td>
+<td>Língua dos caçadores e leviathaneers: bestas e aves</td>
+</tr>
+<tr>
+<td><strong>Lyre-Bite</strong></td>
+<td>Língua dos poetas: canções pré-verdant e whispers</td>
+</tr>
+<tr>
+<td><strong>Old Hand</strong></td>
+<td>Língua só de gestos, sem fala</td>
+</tr>
+<tr>
+<td><strong>Signalling</strong></td>
+<td>Código sem fala, transmitido com bandeiras, sinalizadores ou lâmpadas. Conhecido por viajantes experientes, militares e contrabandistas, e depende em parte de cor. Lore: navios, tipos de clima e perigos do mar</td>
+</tr>
+<tr>
+<td><strong>Highvin</strong></td>
+<td>Língua principalmente escrita, muito difícil de dominar, comum em ruínas pré-verdant. Entendida por estudiosos, antiquários e caçadores de tesouro. Lore: o período pré-verdant, sempre em fragmentos</td>
+</tr>
+</tbody>
+</table></div></section><section class="chapter" id="c7-aspectos"><h2><a class="anc" href="#c7-aspectos" aria-label="Link para este capítulo">#</a><span class="n">7</span><span class="t">Aspectos</span></h2><p class="epi">O que torna um personagem único e, de quebra, a sua vida.</p>
+<p><strong>Quantos:</strong> até <strong>7</strong> no total, e a maioria começa com 4 ou 6.</p>
+<p><strong>Três tipos:</strong> <strong>Traits</strong> (treino e biologia), <strong>Gear</strong> (armas, armaduras, ferramentas) e <strong>Companions</strong> (animais, construtos, espíritos que lutam ao seu lado ou exploram por você).</p>
+<p><strong>Três partes:</strong> nome, track e regra.</p>
+<ul>
+<li><strong>O nome conta.</strong> Se um aspecto ajuda na ação, pelo nome ou pela descrição, ele pode dar <strong>+1d6</strong>. Uma adaga dá dado para atacar, mas talvez também para forçar uma fechadura.</li>
+<li><strong>Descrições</strong> também valem como vantagem narrativa.</li>
+<li><strong>Uma track por aspecto</strong>, que é ao mesmo tempo a vida dele e, em alguns casos, o limite de uso de suas habilidades. O tamanho varia: o <em>Titanic</em> do Atom tem <span class="track" role="group" aria-label="Track de 6 caixas" data-init="------"><button type="button" class="b " aria-label="Caixa 1 de 6, vazia"></button><i class="ln"></i><button type="button" class="b " aria-label="Caixa 2 de 6, vazia"></button><i class="ln"></i><button type="button" class="b " aria-label="Caixa 3 de 6, vazia"></button><i class="ln"></i><button type="button" class="b " aria-label="Caixa 4 de 6, vazia"></button><i class="ln"></i><button type="button" class="b " aria-label="Caixa 5 de 6, vazia"></button><i class="ln"></i><button type="button" class="b " aria-label="Caixa 6 de 6, vazia"></button></span> e a <em>Smart Repulsion</em> tem <span class="track" role="group" aria-label="Track de 2 caixas" data-init="--"><button type="button" class="b " aria-label="Caixa 1 de 2, vazia"></button><i class="ln"></i><button type="button" class="b " aria-label="Caixa 2 de 2, vazia"></button></span>.</li>
+</ul>
+<h3 id="c7-aspectos-dano-em-aspecto"><a class="anc" href="#c7-aspectos-dano-em-aspecto" aria-label="Link para esta seção">#</a>Dano em aspecto</h3>
+<p>Quando o personagem sofre dano, o <strong>jogador escolhe</strong> qual aspecto o recebe, mas deve fazer sentido narrativo: equipamento absorve tiro, um trait absorve pancada no corpo. Traits abstratos também podem sofrer (uma dor de cabeça, um zumbido). Se um dano ultrapassar a track do aspecto, o personagem:</p>
+<ul>
+<li>recebe uma <strong>injury</strong> com track igual às caixas que sobraram, <strong>ou</strong></li>
+<li>sofre <strong>burn</strong> no aspecto nessa mesma quantidade.</li>
+</ul>
+<p>Sem aspecto disponível (ou se todos estiverem cheios), a escolha é injury.</p>
+<h3 id="c7-aspectos-injuries-e-benefits"><a class="anc" href="#c7-aspectos-injuries-e-benefits" aria-label="Link para esta seção">#</a>Injuries e benefits</h3>
+<ul>
+<li><strong>Injury:</strong> um "benefit negativo". Pode forçar cut, reduzir impact, tirar um sentido ou adicionar efeitos negativos. Marca-se com descanso e tratamento. Lesões leves podem ser "caminhadas": cada vez que atrapalham, marca-se uma caixa. Lesões graves precisam de tratamento médico.</li>
+<li><strong>Benefit:</strong> bônus temporário, como um aspecto de uso limitado. A cada uso marca-se a track, e quando ela enche o benefit some. Pode sumir antes se ficar sem uso por muito tempo.</li>
+<li>Ambos ficam nas <strong>Personal Tracks</strong> da ficha, junto com projetos.</li>
+</ul>
+<h3 id="c7-aspectos-desenvolver-um-aspecto"><a class="anc" href="#c7-aspectos-desenvolver-um-aspecto" aria-label="Link para esta seção">#</a>Desenvolver um aspecto</h3>
+<p>Custa <strong>milestones</strong> e um <strong>projeto</strong>. Em geral muda o tamanho da track: o que fortalece tira caixas, o que limita adiciona.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Custo</th>
+<th>Opções</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Remove 1 caixa</strong></td>
+<td>Result Upgrade (conflict vira triumph em situação de nicho) · Add Damage (novo tipo de dano e alcance) · Useful Utility (utilidade pequena, como luz ou calor)</td>
+</tr>
+<tr>
+<td><strong>Remove 2 caixas</strong></td>
+<td>New Sense · Resist (General) · Increase Impact · Resist (Damage, em 3 tipos) · Learn a Secret · Repair · Create a Resource</td>
+</tr>
+<tr>
+<td><strong>Gain 1 caixa</strong></td>
+<td>Limit (uso só como tarefa, uma vez por cena ou marcando) · Consume (exige consumir um recurso)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Também é possível mudar nome ou texto para ganhar dados em situações diferentes.</p></section><section class="chapter" id="c8-recursos"><h2><a class="anc" href="#c8-recursos" aria-label="Link para este capítulo">#</a><span class="n">8</span><span class="t">Recursos</span></h2><p class="epi">Se não está pregado, é seu. O mar agradece.</p>
+<p>Quatro categorias. Todos servem para <strong>ganhar vantagem</strong> quando fazem sentido na ação, mas <strong>o risco existe</strong>: um disaster ou dano na mesma ação pode estragar o recurso (tag negativa) ou destruí-lo.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Recurso</th>
+<th>O que é</th>
+<th>Para que serve</th>
+<th>Como se obtém</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Salvage</strong></td>
+<td>Material inorgânico de naufrágios, ruínas e cadáveres</td>
+<td>Consertar equipamento, criar gear temporário, atacar sem arma</td>
+<td>Scavenge, saque</td>
+</tr>
+<tr>
+<td><strong>Specimens</strong></td>
+<td>Partes de bichos, plantas e fungos</td>
+<td>Curar traits, cozinhar refeições fortificantes, atacar sem arma</td>
+<td>Hunt, Harvest</td>
+</tr>
+<tr>
+<td><strong>Whispers</strong></td>
+<td>Segredos vivos que pulam de mente em mente</td>
+<td>Ver abaixo</td>
+<td>Presenciar horrores e maravilhas, trocas em bazares estranhos</td>
+</tr>
+<tr>
+<td><strong>Charts</strong></td>
+<td>Documentos de rotas, ilhas e perigos</td>
+<td>Descobrir locais, registrar rotas seguras</td>
+<td>Trocas, naufrágios, Study</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="c8-recursos-whispers-so-existem-em-uma-mente-por-vez"><a class="anc" href="#c8-recursos-whispers-so-existem-em-uma-mente-por-vez" aria-label="Link para esta seção">#</a>Whispers (só existem em uma mente por vez)</h3>
+<ul>
+<li><strong>Sussurrar:</strong> descobre informação ligada às palavras.</li>
+<li><strong>Falar em voz alta:</strong> cria um twist ligado ao whisper.</li>
+<li><strong>Gritar:</strong> gera um twist de alto impact, fora do seu controle.</li>
+</ul>
+<p>Um whisper é <strong>perdido quando falado</strong>.</p>
+<h3 id="c8-recursos-tags"><a class="anc" href="#c8-recursos-tags" aria-label="Link para esta seção">#</a>Tags</h3>
+<p>Descritores que mudam o uso. Exemplos: <strong>Sturdy</strong> (salvage, limpa uma marca extra ao reparar), <strong>Ornate</strong> (vale mais), <strong>Broken</strong> (quase inútil), <strong>Pure/Medicinal</strong> (specimen, cura mais), <strong>Rotten</strong> (faz mal se comido), <strong>Echoing</strong> (whisper, usa duas vezes), <strong>Hungry</strong> (whisper, remove um elemento do mundo em vez de adicionar).</p>
+<h3 id="c8-recursos-cargo"><a class="anc" href="#c8-recursos-cargo" aria-label="Link para esta seção">#</a>Cargo</h3>
+<p>"Super-recurso": caixas, máquinas e carcaças grandes demais para a ficha, anotadas na ficha do navio. Pode ser <strong>trocado</strong> por melhorias no estaleiro (<strong>vale um stake</strong>), <strong>desmontado</strong> em 3 ou 4 recursos menores, ou usado para <strong>reparos grandes</strong>.</p>
+<h3 id="c8-recursos-scratch"><a class="anc" href="#c8-recursos-scratch" aria-label="Link para esta seção">#</a>Scratch</h3>
+<p>Trocados sem valor individual (sementes, lascas de âmbar, asas de inseto). Não se anota. Dá para pagar uma bebida barata no porto.</p></section><section class="chapter" id="c9-cenas-exploracao-e-interacao"><h2><a class="anc" href="#c9-cenas-exploracao-e-interacao" aria-label="Link para este capítulo">#</a><span class="n">9</span><span class="t">Cenas: Exploração e Interação</span></h2><p class="epi">Toda cena precisa de um porquê. Se não tiver, pergunte.</p>
+<p><strong>Para abrir uma cena:</strong> diga quem está nela, onde estão e por quê. O resto é conversa. Cenas normalmente envolvem a tripulação toda. Para parte do grupo, uma montagem costuma servir melhor.</p>
+<h3 id="c9-cenas-exploracao-e-interacao-exploracao"><a class="anc" href="#c9-cenas-exploracao-e-interacao-exploracao" aria-label="Link para esta seção">#</a>Exploração</h3>
+<ul>
+<li><strong>Pontos de interesse:</strong> ao começar uma cena ou entrar numa área, descreva ao menos um. Os jogadores podem perguntar ("o que vejo perto de...?") e até <strong>criar</strong> pontos novos ("há algo para me proteger?"). Perguntas assim também mostram ao Firefly o que o jogador quer.</li>
+<li><strong>Visão e sentidos:</strong> um personagem pode perceber o que os outros não veem (calor, magnetismo). Ambientes ruins (névoa, esporos, luz forte) impõem <strong>cut</strong> ou reduzem o impact.</li>
+<li><strong>Luz:</strong> no escuro é preciso uma fonte. Musgos luminosos e insetos brilhantes servem, tochas nem sempre.</li>
+<li><strong>Companheiros:</strong> rolam como o dono, com os mesmos edges e skills. O que muda são as <strong>permissões narrativas</strong> (passar por armadilhas, caber em frestas, voar).</li>
+</ul>
+<h3 id="c9-cenas-exploracao-e-interacao-coletar-recursos-em-cena"><a class="anc" href="#c9-cenas-exploracao-e-interacao-coletar-recursos-em-cena" aria-label="Link para esta seção">#</a>Coletar recursos em cena</h3>
+<p>Se não está pregado, dá para pegar. Skills úteis: Delve, Harvest, Hunt, Scavenge, e em áreas civilizadas Flourish, Outwit, Study, Sway. O que cada lugar costuma render:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Lugar</th>
+<th>O que dá</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Naufrágios e ruínas</strong></td>
+<td>Depende da idade: recentes têm charts, salvage e whispers frescos. Antigos têm muita sucata, peças grandes, cargo</td>
+</tr>
+<tr>
+<td><strong>Recifes</strong></td>
+<td>Sucata e cascos enferrujados: o paraíso da salvage</td>
+</tr>
+<tr>
+<td><strong>Spits e assentamentos</strong></td>
+<td>Whispers e tecnologia intacta (cara)</td>
+</tr>
+<tr>
+<td><strong>Cadáveres</strong></td>
+<td>Saque (salvage pequeno) ou retalhar (troféus, mas provavelmente mire)</td>
+</tr>
+<tr>
+<td><strong>As ondas</strong></td>
+<td>Espécimes infinitos, em especial frutas</td>
+</tr>
+</tbody>
+</table></div>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Rolagem de recurso</th>
+<th>Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>6, Triumph</strong></td>
+<td>Recurso sólido, sem desgaste</td>
+</tr>
+<tr>
+<td><strong>4 ou 5, Conflict</strong></td>
+<td>Recurso com <strong>tag negativa</strong></td>
+</tr>
+<tr>
+<td><strong>1 a 3, Disaster</strong></td>
+<td>Não acha, ou estraga ao coletar</td>
+</tr>
+<tr>
+<td><strong>Doubles</strong></td>
+<td>Twist: o recurso ganha uma tag única ou positiva</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="c9-cenas-exploracao-e-interacao-interacao"><a class="anc" href="#c9-cenas-exploracao-e-interacao-interacao" aria-label="Link para esta seção">#</a>Interação</h3>
+<ul>
+<li><strong>Abordagem:</strong> combine o método com o NPC. Flourish, Outwit, Study e Sway ajudam.</li>
+<li><strong>Idioma:</strong> falar a língua dele mostra respeito e é uma boa fonte de informação cultural. Pode substituir uma skill social, mas o Firefly provavelmente aplica cut ou reduz impact.</li>
+<li><strong>Facções e favores:</strong> cada reach has as suas, e a tripulação ganha respeito, medo ou favor ao agir. Isso é chamado em dealings futuros.</li>
+<li><strong>Troca:</strong> o mar roda no escambo de recursos. Pergunte o que o NPC realmente precisa: oferecer algo de que ele precisa rende mais.</li>
+<li><strong>Conhecimento:</strong> fatos óbvios do mundo (o mar é de árvores) saem sem rolagem. Segredos pedem rolagem. Cada personagem também sabe o básico do próprio passado.</li>
+</ul></section><section class="chapter" id="c10-combate"><h2><a class="anc" href="#c10-combate" aria-label="Link para este capítulo">#</a><span class="n">10</span><span class="t">Combate</span></h2><p class="epi">Lâminas fora, pistolas prontas. O mar não espera.</p>
+<h3 id="c10-combate-as-regras-de-ouro"><a class="anc" href="#c10-combate-as-regras-de-ouro" aria-label="Link para esta seção">#</a>As Regras de Ouro</h3>
+<ul>
+<li>Você <strong>não precisa de arma</strong> para entrar na briga: punhos, recursos e ambiente servem.</li>
+<li>Você <strong>não precisa de skill de combate</strong> para ajudar. Ousadia e engenhosidade contam.</li>
+<li>O <strong>foco é fluido</strong>, como em qualquer cena, e dá chance de fazer mais do que atacar: posicionar, observar, descobrir.</li>
+<li><strong>Ninguém morre antes de estar pronto.</strong></li>
+<li><strong>Um inimigo não derrotado não é combate perdido.</strong> Fugir, enganar ou assustar vale tanto quanto matar.</li>
+<li>Combate é <strong>opcional</strong>: dá para jogar a campanha toda com diálogo, truque e escambo.</li>
+</ul>
+<h3 id="c10-combate-antes-da-briga"><a class="anc" href="#c10-combate-antes-da-briga" aria-label="Link para esta seção">#</a>Antes da briga</h3>
+<ul>
+<li>Marque <strong>pontos de interesse</strong>: cobertura, objetos para usar de arma, o que dá vantagem.</li>
+<li><strong>Zonas</strong> são opcionais: áreas amplas identificadas por um nome ("As Paredes Desabando"), sem mapa.</li>
+</ul>
+<h3 id="c10-combate-foco-em-combate"><a class="anc" href="#c10-combate-foco-em-combate" aria-label="Link para esta seção">#</a>Foco em combate</h3>
+<p>Não há iniciativa nem ordem fixa. O foco corre pelo grupo, e mais <strong>reações</strong> do que ações acontecem. Dica opcional: o <strong>focus tracker</strong>, uma anotação simples de quantas vezes (A de ação, R de reação) cada um agiu. Quem está atrás ganha o próximo foco.</p>
+<h3 id="c10-combate-alcance"><a class="anc" href="#c10-combate-alcance" aria-label="Link para esta seção">#</a>Alcance</h3>
+<p>Toda ação é <strong>CQ</strong> (corpo a corpo) ou <strong>LR</strong> (longo alcance). Usar LR contra alguém perto, ou CQ contra alguém longe (como atirar a espada), dá <strong>cut 1</strong>.</p>
+<h3 id="c10-combate-dano"><a class="anc" href="#c10-combate-dano" aria-label="Link para esta seção">#</a>Dano</h3>
+<ul>
+<li>Inimigos têm aspectos e tracks. Um ataque bem-sucedido marca <strong>1 caixa</strong>. Impact maior ou tipo de dano eficaz marcam mais.</li>
+<li>Quanto mais tracks do inimigo se enchem, mais ele tende a <strong>render-se, fugir ou morrer</strong>.</li>
+<li>Quando você é atacado, o Firefly declara o dano e você escolhe o aspecto. Golpes fracos fazem 1 ou 2 marcas, golpes poderosos até 6.</li>
+<li><strong>Efeitos</strong> (atordoar, incendiar, derrubar) podem acompanhar o dano e costumam dar vantagem em ataques seguintes ou anular habilidades do alvo.</li>
+<li><strong>Posicionamento</strong> muda alcance, vantagem e pode ativar aspectos.</li>
+<li><strong>Perda:</strong> recursos usados podem ser quebrados, tomados ou largados. Às vezes viram outro recurso (cacos de vidro).</li>
+<li><strong>Injuries</strong> costumam vir de ataques únicos ou poderosos.</li>
+</ul>
+<h3 id="c10-combate-resultados-de-ataque-e-defesa"><a class="anc" href="#c10-combate-resultados-de-ataque-e-defesa" aria-label="Link para esta seção">#</a>Resultados de ataque e defesa</h3>
+<p><strong>Inimigos não rolam.</strong> O Firefly declara o que fazem, e <strong>o jogador rola a reação</strong> (esquivar, bloquear, mergulhar sob a mesa).</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Maior dado</th>
+<th>Ataque do jogador</th>
+<th>Defesa do jogador</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>6, Triumph</strong></td>
+<td>Acerta forte: causa dano e talvez um efeito</td>
+<td>Evita tudo: normalmente sem dano, efeito ou perda de posição</td>
+</tr>
+<tr>
+<td><strong>4 ou 5, Conflict</strong></td>
+<td>Acerta, mas algo dá errado: você também leva dano, efeito, perde recurso ou posição</td>
+<td>Evita o pior, mas leva dano, efeito, perde posição ou recurso</td>
+</tr>
+<tr>
+<td><strong>1 a 3, Disaster</strong></td>
+<td>Erra, ou acerta sem causar dano. Você leva dano ou efeito, talvez perca recurso ou posição</td>
+<td>Atingido em cheio: dano, e provavelmente efeito e perda</td>
+</tr>
+<tr>
+<td><strong>Doubles</strong></td>
+<td>Twist ou <strong>critical</strong> (aumenta o impact)</td>
+<td>Twist ou <strong>counter</strong> (1 marca de dano no atacante, se ao alcance)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="c10-combate-os-12-tipos-de-dano"><a class="anc" href="#c10-combate-os-12-tipos-de-dano" aria-label="Link para esta seção">#</a>Os 12 tipos de dano</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>O que faz bem</th>
+<th>Exemplos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Blunt</strong></td>
+<td>Atordoar, quebrar</td>
+<td>Clava, martelo, cauda, queda</td>
+</tr>
+<tr>
+<td><strong>Keen</strong></td>
+<td>Cortar, sangrar</td>
+<td>Cutelo, garra, folha afiada</td>
+</tr>
+<tr>
+<td><strong>Spike</strong></td>
+<td>Perfurar, empalar</td>
+<td>Lança, flecha, mordida</td>
+</tr>
+<tr>
+<td><strong>Hewing</strong></td>
+<td>Partir, decepar</td>
+<td>Machado, garras poderosas</td>
+</tr>
+<tr>
+<td><strong>Serrated</strong></td>
+<td>Serrar, rasgar</td>
+<td>Jagserry, proa de serras</td>
+</tr>
+<tr>
+<td><strong>Toxin</strong></td>
+<td>Envenenar, confundir</td>
+<td>Plantas venenosas, comida estragada</td>
+</tr>
+<tr>
+<td><strong>Acid</strong></td>
+<td>Corroer, cegar, derreter</td>
+<td>Ácido e substâncias cáusticas</td>
+</tr>
+<tr>
+<td><strong>Blast</strong></td>
+<td>Atordoar, estilhaçar</td>
+<td>Tiros, sons enormes, explosões</td>
+</tr>
+<tr>
+<td><strong>Volt</strong></td>
+<td>Chocar, paralisar</td>
+<td>Raios, armas eletrificadas</td>
+</tr>
+<tr>
+<td><strong>Frost</strong></td>
+<td>Retardar, congelar</td>
+<td>Ventos de inverno, glândulas criônicas</td>
+</tr>
+<tr>
+<td><strong>Salt</strong></td>
+<td>Secar, banir</td>
+<td>Espíritos, dessecantes</td>
+</tr>
+<tr>
+<td><strong>Flame</strong></td>
+<td>Queimar, derreter, causar medo</td>
+<td>Fogo e líquidos escaldantes</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="c10-combate-resistencia-fraqueza-e-imunidade"><a class="anc" href="#c10-combate-resistencia-fraqueza-e-imunidade" aria-label="Link para esta seção">#</a>Resistência, fraqueza e imunidade</h3>
+<ul>
+<li><strong>Resistência:</strong> reduz o dano em <strong>2 caixas</strong> (e o impact de efeitos).</li>
+<li><strong>Fraqueza:</strong> aumenta o dano em <strong>2 caixas</strong> (e o impact de efeitos).</li>
+<li><strong>Imunidade:</strong> nenhum dano, efeito ou injury.</li>
+</ul>
+<h3 id="c10-combate-morte"><a class="anc" href="#c10-combate-morte" aria-label="Link para esta seção">#</a>Morte</h3>
+<p>Morte é um <strong>evento narrativo</strong>, uma opção sempre aberta quando o personagem sofre ferimento grave, esgota espaço de dano ou fica sem saída plausível. Antes de escolher, o jogador deve se perguntar: <em>É mesmo a hora? Há arcos que ficariam incompletos? É um bom fim para este personagem?</em> Alternativas: fim ambíguo (queda nas ondas, sequestro), lesão grave, ferida mortal que dá tempo de encerrar pendências. E depois da morte ainda cabe o estranho: voltar como <strong>anchored</strong> (fantasma), <strong>ironclad</strong> (espírito em corpo de sucata) ou algum tipo de zumbi.</p></section><section class="chapter" id="c11-montagens"><h2><a class="anc" href="#c11-montagens" aria-label="Link para este capítulo">#</a><span class="n">11</span><span class="t">Montagens</span></h2><p class="epi">Cada um faz uma coisa. O tempo passa depressa e o mar continua.</p>
+<p>Uma <strong>montagem</strong> condensa um período em tarefas curtas. Cada tripulante tem <strong>um momento de foco</strong> para fazer uma <strong>task</strong>. Não é só descanso: também serve para explorar portos, preparar-se para um encontro perigoso ou seguir pistas pessoais. Pode ser pedida no fim de uma cena, mas o tempo passa de verdade (a tarde vira noite, a tempestade piora).</p>
+<p><strong>Regras gerais de tarefa:</strong>
+- Uma tarefa pode exigir um local ou recurso (não dá para pescar sem vara).
+- Só rola se for <strong>difícil, perigosa ou dramática</strong>, e rola <strong>uma vez só</strong>, com vantagens como em qualquer ação. Ajuda de colega pode virar vantagem, mas só se ele estiver no mesmo lugar.
+- Aqui vale <strong>dividir o grupo</strong>. Se alguém encontrar algo que exige todos, pode dizer "vamos esperar todo mundo para essa parte" e transformar em cena.</p>
+<h3 id="c11-montagens-tipos-de-tarefa"><a class="anc" href="#c11-montagens-tipos-de-tarefa" aria-label="Link para esta seção">#</a>Tipos de tarefa</h3>
+<ul>
+<li><strong>Explorar:</strong> localizar alguém, seguir pista ligada a um drive, falar com NPCs, descobrir rotas.</li>
+<li><strong>Adquirir:</strong> trocar, vasculhar, caçar (Hunt, exige área com bichos), colher (Harvest, exige vegetação), vasculhar sucata (Scavenge, exige salvage), furtar, colher boatos, compilar um chart. Usa a mesma tabela de recursos da cena.</li>
+<li><strong>Recuperar:</strong> curar, reparar, relaxar.</li>
+<li><strong>Criar:</strong> cozinhar, fabricar, combinar recursos em aspectos temporários.</li>
+</ul>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Recuperar (rolagem)</th>
+<th>Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>6, Triumph</strong></td>
+<td>Cura <strong>2 marcas</strong> em aspecto, rating do navio, injury ou mire</td>
+</tr>
+<tr>
+<td><strong>4 ou 5, Conflict</strong></td>
+<td>Cura <strong>1 marca</strong></td>
+</tr>
+<tr>
+<td><strong>1 a 3, Disaster</strong></td>
+<td><strong>Adiciona</strong> 1 marca de dano</td>
+</tr>
+<tr>
+<td><strong>Doubles</strong></td>
+<td>Twist: o recurso não é consumido</td>
+</tr>
+</tbody>
+</table></div>
+<p>Requisitos típicos: <strong>curar</strong> exige um specimen adequado (Tend, Cook, Concoct), <strong>reparar</strong> exige salvage (Rattle, Study, Concoct), <strong>relaxar</strong> exige um whisper apropriado e limpa mire. Reparar rating ou estrutura do navio costuma custar várias salvage ou um cargo.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Criar (rolagem)</th>
+<th>Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>6, Triumph</strong></td>
+<td>Aspecto temporário de <strong>2 caixas</strong>, ligado aos recursos usados</td>
+</tr>
+<tr>
+<td><strong>4 ou 5, Conflict</strong></td>
+<td>Aspecto de 2 caixas, mas com <strong>desvantagem</strong> (ou sem desvantagem, mas fora do esperado)</td>
+</tr>
+<tr>
+<td><strong>1 a 3, Disaster</strong></td>
+<td>Um enfeite sem benefício</td>
+</tr>
+<tr>
+<td><strong>Doubles</strong></td>
+<td>Twist: um benefício extra pequeno</td>
+</tr>
+</tbody>
+</table></div>
+<p>Cozinhar exige dois specimens. Normalmente o aspecto vale só para quem consome ou usa. Combine com o Firefly o que a criação faz antes de rolar.</p>
+<h3 id="c11-montagens-projetos"><a class="anc" href="#c11-montagens-projetos" aria-label="Link para esta seção">#</a>Projetos</h3>
+<p>Coisas grandes demais para uma tarefa: escrever um livro, montar uma máquina, aprender uma língua. Entram como <strong>projetos</strong>, feitos ao longo de várias montagens. O Firefly define uma <strong>track de projeto</strong> (3 a 6 caixas, conforme a escala), que vai para a ficha. Exemplo do livro: fazer óculos de proteção para a tripulação inteira é grande demais para uma tarefa, então vira uma track de seis caixas: <span class="track" role="group" aria-label="Track de 6 caixas" data-init="------"><button type="button" class="b " aria-label="Caixa 1 de 6, vazia"></button><i class="ln"></i><button type="button" class="b " aria-label="Caixa 2 de 6, vazia"></button><i class="ln"></i><button type="button" class="b " aria-label="Caixa 3 de 6, vazia"></button><i class="ln"></i><button type="button" class="b " aria-label="Caixa 4 de 6, vazia"></button><i class="ln"></i><button type="button" class="b " aria-label="Caixa 5 de 6, vazia"></button><i class="ln"></i><button type="button" class="b " aria-label="Caixa 6 de 6, vazia"></button></span></p>
+<p>Há quatro jeitos de marcar as caixas, e na prática se mistura mais de um:</p>
+<ul>
+<li><strong>Tempo:</strong> gastar tempo (estudo, treino, trabalho duro) costuma marcar uma caixa, sem rolar. Nem toda track de projeto aceita esse jeito.</li>
+<li><strong>Rolagens:</strong> mais rápido, porém mais arriscado. Rola como uma ação normal.</li>
+<li><strong>Recursos:</strong> gastar um recurso adequado avança o projeto (salvage de âmbar como lentes, couro como alça). Alguns projetos, como fabricação, <strong>exigem</strong> recursos específicos antes de ficarem prontos.</li>
+<li><strong>Ajuda:</strong> outros podem oferecer habilidade e conhecimento, como favor ou recompensa. Estudar com quem já sabe fazer vale uma marca.</li>
+</ul>
+<h3 id="c11-montagens-montagens-longas"><a class="anc" href="#c11-montagens-montagens-longas" aria-label="Link para esta seção">#</a>Montagens longas</h3>
+<p>Podem ter 2 ou 3 tarefas quando a tripulação espera algo, por exemplo no inverno. Funcionam melhor no <strong>fim da sessão</strong>, para você não ficar sobrecarregado com informações novas.</p></section><section class="chapter" id="c12-jornadas"><h2><a class="anc" href="#c12-jornadas" aria-label="Link para este capítulo">#</a><span class="n">12</span><span class="t">Jornadas</span></h2><p class="epi">O mar é grande, o motor é barulhento, e alguém precisa vigiar.</p>
+<p>Uma <strong>jornada</strong> leva o navio de um destino a outro, descobrindo lugares e definindo verdades sobre o mar.</p>
+<h3 id="c12-jornadas-sequencia"><a class="anc" href="#c12-jornadas-sequencia" aria-label="Link para esta seção">#</a>Sequência</h3>
+<ol>
+<li><strong>Departure (partida):</strong> definir destino, preparar-se, escolher estações, criar tracks.</li>
+<li><strong>Progresso e encontros:</strong> repete até encher a Progress track.</li>
+<li><strong>Arrival (chegada):</strong> descreva o porto e cuide das necessidades.</li>
+</ol>
+<h3 id="c12-jornadas-partida"><a class="anc" href="#c12-jornadas-partida" aria-label="Link para esta seção">#</a>Partida</h3>
+<ul>
+<li><strong>Destino:</strong> dito em voz alta e combinado no grupo (um porto, uma criatura, outro navio).</li>
+<li><strong>Preparações:</strong> contratar gangs ou officers, pegar passageiros, carga, informação, planejar rota (incluindo ou evitando áreas).</li>
+<li><strong>Estações:</strong> <strong>At the Helm</strong> (leme) e <strong>On Watch</strong> (vigia) são <strong>essenciais</strong>. Opcionais: <strong>Tending the Engine</strong>, <strong>Cartographising</strong>, <strong>Watching the Weather</strong>. Quem não tem posto faz pequenas tarefas.</li>
+<li><strong>Tracks de jornada:</strong> o Firefly cria tracks <strong>escondidas</strong>. A <strong>Progress</strong> é obrigatória, outras opcionais.</li>
+</ul>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Track</th>
+<th>Tamanho sugerido</th>
+<th>Exemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Progress</strong> (viagem curta)</td>
+<td>2 a 4 caixas</td>
+<td><span class="track" role="group" aria-label="Track de 3 caixas" data-init="---"><button type="button" class="b " aria-label="Caixa 1 de 3, vazia"></button><i class="ln"></i><button type="button" class="b " aria-label="Caixa 2 de 3, vazia"></button><i class="ln"></i><button type="button" class="b " aria-label="Caixa 3 de 3, vazia"></button></span></td>
+</tr>
+<tr>
+<td><strong>Progress</strong> (viagem média)</td>
+<td>4 a 8, sendo <strong>6</strong> o ponto ideal</td>
+<td><span class="track" role="group" aria-label="Track de 6 caixas" data-init="------"><button type="button" class="b " aria-label="Caixa 1 de 6, vazia"></button><i class="ln"></i><button type="button" class="b " aria-label="Caixa 2 de 6, vazia"></button><i class="ln"></i><button type="button" class="b " aria-label="Caixa 3 de 6, vazia"></button><i class="ln"></i><button type="button" class="b " aria-label="Caixa 4 de 6, vazia"></button><i class="ln"></i><button type="button" class="b " aria-label="Caixa 5 de 6, vazia"></button><i class="ln"></i><button type="button" class="b " aria-label="Caixa 6 de 6, vazia"></button></span></td>
+</tr>
+<tr>
+<td><strong>Progress</strong> (viagem longa)</td>
+<td>Mais de 12 começa a pesar</td>
+<td><span class="track" role="group" aria-label="Track de 12 caixas" data-init="------------"><button type="button" class="b " aria-label="Caixa 1 de 12, vazia"></button><i class="ln"></i><button type="button" class="b " aria-label="Caixa 2 de 12, vazia"></button><i class="ln"></i><button type="button" class="b " aria-label="Caixa 3 de 12, vazia"></button><i class="ln"></i><button type="button" class="b " aria-label="Caixa 4 de 12, vazia"></button><i class="ln"></i><button type="button" class="b " aria-label="Caixa 5 de 12, vazia"></button><i class="ln"></i><button type="button" class="b " aria-label="Caixa 6 de 12, vazia"></button><i class="ln"></i><button type="button" class="b " aria-label="Caixa 7 de 12, vazia"></button><i class="ln"></i><button type="button" class="b " aria-label="Caixa 8 de 12, vazia"></button><i class="ln"></i><button type="button" class="b " aria-label="Caixa 9 de 12, vazia"></button><i class="ln"></i><button type="button" class="b " aria-label="Caixa 10 de 12, vazia"></button><i class="ln"></i><button type="button" class="b " aria-label="Caixa 11 de 12, vazia"></button><i class="ln"></i><button type="button" class="b " aria-label="Caixa 12 de 12, vazia"></button></span></td>
+</tr>
+<tr>
+<td><strong>Risk, Riot, Pathfinding</strong></td>
+<td><strong>3</strong> caixas costuma ser ideal</td>
+<td><span class="track" role="group" aria-label="Track de 3 caixas" data-init="---"><button type="button" class="b " aria-label="Caixa 1 de 3, vazia"></button><i class="ln"></i><button type="button" class="b " aria-label="Caixa 2 de 3, vazia"></button><i class="ln"></i><button type="button" class="b " aria-label="Caixa 3 de 3, vazia"></button></span></td>
+</tr>
+</tbody>
+</table></div>
+<p>A Progress marca quando a tripulação abre caminho (1 caixa) ou avança com pressa (2). Respeite quando eles sacrificam exploração por velocidade: significa que chegar é importante.</p>
+<h3 id="c12-jornadas-no-leme-at-the-helm"><a class="anc" href="#c12-jornadas-no-leme-at-the-helm" aria-label="Link para esta seção">#</a>No leme (At the Helm)</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Escolha</th>
+<th>O que acontece</th>
+<th>Mecânica</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Cut a Path</strong></td>
+<td>Viagem segura em ritmo decente</td>
+<td>Marca <strong>1</strong> caixa. Quem vigia pode escolher encontrar ou evitar o que viu</td>
+</tr>
+<tr>
+<td><strong>Forge Ahead</strong></td>
+<td>Rápido e barulhento</td>
+<td>Marca <strong>2</strong> caixas. A watch quase não ajuda: vocês tendem a bater no encontro ou danificar o navio ao evitar</td>
+</tr>
+<tr>
+<td><strong>Drop Anchor</strong></td>
+<td>Parar e descansar</td>
+<td>Todos fazem uma <strong>montagem</strong>. A <strong>undercrew</strong> vigia e <strong>nenhuma watch é rolada</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Terreno difícil pode exigir uma <strong>ratings roll</strong> extra.</p>
+<h3 id="c12-jornadas-de-vigia-on-watch"><a class="anc" href="#c12-jornadas-de-vigia-on-watch" aria-label="Link para esta seção">#</a>De vigia (On Watch)</h3>
+<p>O vigia escolhe entre <strong>fazer uma descoberta</strong> (gastando recursos) ou <strong>rolar 1d6</strong> da watch. Ao mesmo tempo, o Firefly rola <strong>1d6 de ameaça</strong>, em segredo.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Watch roll (d6)</th>
+<th>Tipo</th>
+<th>Exemplos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>6</strong></td>
+<td><strong>Peace</strong></td>
+<td>Vigia tranquila: montagem, reunião da undercrew, uma história contada, tempo para refletir (cura mire)</td>
+</tr>
+<tr>
+<td><strong>4 ou 5</strong></td>
+<td><strong>Order</strong></td>
+<td>Culturas do mar: outro navio, posto avançado, sobrevivente, naufrágio, cache de carga, sinais de conspiração</td>
+</tr>
+<tr>
+<td><strong>1 a 3</strong></td>
+<td><strong>Nature</strong></td>
+<td>O selvagem: clima, característica natural, uma maravilha (cura mire), um horror (marca mire), terra firme, bichos e plantas</td>
+</tr>
+</tbody>
+</table></div>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Ameaça (d6 do Firefly)</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>6</strong></td>
+<td>Oportunidade sem perigo</td>
+</tr>
+<tr>
+<td><strong>4 ou 5</strong></td>
+<td>Encontro perigoso com recompensa útil</td>
+</tr>
+<tr>
+<td><strong>1 a 3</strong></td>
+<td>Perigo imediato, pouca recompensa</td>
+</tr>
+</tbody>
+</table></div>
+<p>Com um <strong>chart da área</strong>, o Firefly rola <strong>2d6 e fica com o maior</strong> (viagem mais segura).</p>
+<p><strong>Descoberta:</strong> o vigia escolhe um <strong>chart</strong> (dá informações do local) e um <strong>whisper</strong> (dá vida ao que há lá). <strong>Os dois são gastos.</strong> O Firefly ainda rola a ameaça, então o jogador decide <em>o que há</em>, mas não <em>em que estado</em>.</p>
+<h3 id="c12-jornadas-outras-estacoes"><a class="anc" href="#c12-jornadas-outras-estacoes" aria-label="Link para esta seção">#</a>Outras estações</h3>
+<ul>
+<li><strong>Tend to the Engine:</strong> nada de custo, mas permite <strong>roubar o foco</strong> se o motor falhar. <strong>Overload:</strong> gasta combustível (recurso) para aumentar impact ou marcar uma caixa a mais. <strong>Muffle:</strong> gasta material abafador e deixa o navio mais silencioso.</li>
+<li><strong>Cartographising:</strong> o Firefly cria uma track <strong>Pathfinding</strong>. Quando enche, a tripulação ganha um <strong>chart</strong> da região.</li>
+<li><strong>Watching the Weather:</strong> rola 1d6 como numa watch, mas com tabela de clima.</li>
+</ul>
+<h3 id="c12-jornadas-encontros"><a class="anc" href="#c12-jornadas-encontros" aria-label="Link para esta seção">#</a>Encontros</h3>
+<p>O Firefly descreve o que foi avistado. A tripulação escolhe <strong>evitar</strong> (fácil no Cut a Path, difícil no Forge Ahead) ou <strong>engajar</strong>.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Funcionamento</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Escolha</strong></td>
+<td>Rápido: o resultado depende da decisão do grupo</td>
+</tr>
+<tr>
+<td><strong>Desafio</strong></td>
+<td>Ameaça ao navio: quem está no leme faz uma <strong>ratings roll</strong> (ver capítulo 13)</td>
+</tr>
+<tr>
+<td><strong>Cena</strong></td>
+<td>Quando o encontro envolve sair do navio</td>
+</tr>
+</tbody>
+</table></div>
+<p>Regra opcional de <strong>noite</strong>: role duas vezes a ameaça e fique com a menor. Boa para dar ritmo e forçar a ancoragem.</p>
+<h3 id="c12-jornadas-chegada"><a class="anc" href="#c12-jornadas-chegada" aria-label="Link para esta seção">#</a>Chegada</h3>
+<p>Quando a Progress enche, chegou. Cuide do <strong>porto</strong>: <strong>curar</strong> (cirurgião do porto pago com recursos cuida melhor e dispensa rolagem), <strong>relaxar</strong> (junction, smokehouse, shadow-spring, que limpam mire mais facilmente) e <strong>drydock</strong> (reparos e melhorias, sucesso garantido, custa 2 ou 3 recursos ou um cargo). Para <strong>segurar o navio</strong>, deixe parte da undercrew a bordo ou pague atenção aos estivadores com um recurso ou favor.</p></section><section class="chapter" id="c13-o-navio"><h2><a class="anc" href="#c13-o-navio" aria-label="Link para este capítulo">#</a><span class="n">13</span><span class="t">O Navio</span></h2><p class="epi">Seis ratings, um casco e muita sucata.</p>
+<h3 id="c13-o-navio-ratings-cada-uma-comeca-com-1-caixa"><a class="anc" href="#c13-o-navio-ratings-cada-uma-comeca-com-1-caixa" aria-label="Link para esta seção">#</a>Ratings (cada uma começa com 1 caixa)</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Rating</th>
+<th>O que mede</th>
+<th>Quando rolar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Armour</strong></td>
+<td>Resistência a dano</td>
+<td>Ataque de criaturas grandes, tiros de piratas, atravessar áreas perigosas na força</td>
+</tr>
+<tr>
+<td><strong>Seals</strong></td>
+<td>Vedação contra o mar</td>
+<td>Tempestade de esporos, enxame de insetos, qualquer invasor</td>
+</tr>
+<tr>
+<td><strong>Speed</strong></td>
+<td>Velocidade com o motor inteiro</td>
+<td>Fugir de perseguidor ou clima, corridas</td>
+</tr>
+<tr>
+<td><strong>Saws</strong></td>
+<td>Corte em vegetação densa</td>
+<td>Cortar passagens, abalroar navios</td>
+</tr>
+<tr>
+<td><strong>Stealth</strong></td>
+<td>Furtividade</td>
+<td>Reduzir barulho e rastro, escapar da atenção de ameaças distantes</td>
+</tr>
+<tr>
+<td><strong>Tilt</strong></td>
+<td>Manobrabilidade</td>
+<td>Ondas grandes, mergulhar na tangle para fugir, aguentar terremoto ou tempestade</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="c13-o-navio-rolagem-de-ratings"><a class="anc" href="#c13-o-navio-rolagem-de-ratings" aria-label="Link para esta seção">#</a>Rolagem de ratings</h3>
+<p>Role <strong>tantos d6 quanto as caixas NÃO marcadas</strong> da rating. Sem edge, sem skill, sem vantagem. Cut vem de situações difíceis (alta velocidade, áreas perigosas).</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Maior dado</th>
+<th>Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>6</strong></td>
+<td>Triumph: passa sem problema</td>
+</tr>
+<tr>
+<td><strong>4 ou 5</strong></td>
+<td>Conflict: passa, mas <strong>marca 1 dano</strong> na rating</td>
+</tr>
+<tr>
+<td><strong>1 a 3</strong></td>
+<td>Disaster: <strong>falha</strong> e marca dano na rating</td>
+</tr>
+<tr>
+<td><strong>Doubles</strong></td>
+<td>Twist: algo inesperado envolvendo o navio, a tripulação ou o ambiente</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="c13-o-navio-dano-ao-navio"><a class="anc" href="#c13-o-navio-dano-ao-navio" aria-label="Link para esta seção">#</a>Dano ao navio</h3>
+<ul>
+<li><strong>Dano de rating:</strong> marca caixas na rating mais adequada. Chaque marca tira um dado das próximas rolagens dela.</li>
+<li><strong>Dano estrutural:</strong> deixa uma sala, armamento ou fitting inoperante até o conserto. O Firefly define uma <strong>track de reparo</strong>.</li>
+<li><strong>Dano à carga:</strong> a viagem deixa o navio inteiro mas estraga carga. Carga quebrada em geral não volta, mas rende alguns recursos.</li>
+<li>Consertos no mar são difíceis e gastam recursos. Estaleiro é muito melhor.</li>
+</ul>
+<h3 id="c13-o-navio-stakes"><a class="anc" href="#c13-o-navio-stakes" aria-label="Link para esta seção">#</a>Stakes</h3>
+<p>Moeda <strong>exclusiva</strong> de construção. São <strong>6</strong> stakes da tripulação mais <strong>3 por jogador</strong>. Gastam-se em <strong>Design</strong>, <strong>Fittings</strong> e <strong>Undercrew</strong>. A maioria das opções custa 1, as mais fortes 2 ou 3. Para crescer depois, <strong>cargo vale 1 stake</strong> ao trocar por melhorias no estaleiro, e officers avançam gastando stakes como milestones major.</p>
+<h3 id="c13-o-navio-design"><a class="anc" href="#c13-o-navio-design" aria-label="Link para esta seção">#</a>Design</h3>
+<p><strong>Size</strong>, <strong>Frame</strong>, <strong>Hull</strong>, <strong>Bite</strong> (a arma da proa) e <strong>Engine</strong>. Cada escolha soma caixas às ratings e pode ter efeito narrativo.</p>
+<h3 id="c13-o-navio-fittings"><a class="anc" href="#c13-o-navio-fittings" aria-label="Link para esta seção">#</a>Fittings</h3>
+<p>Cinco categorias: <strong>Motifs</strong> (temas gerais), <strong>Additions</strong> (peças úteis e curiosidades), <strong>Rooms</strong> (alojamentos e salas), <strong>Armaments</strong> (armas de convés ou casco) e <strong>Outriders</strong> (veículos auxiliares).</p>
+<h3 id="c13-o-navio-undercrew"><a class="anc" href="#c13-o-navio-undercrew" aria-label="Link para esta seção">#</a>Undercrew</h3>
+<p>NPCs do navio, que funcionam como aspectos (nome, descrição, track e habilidade). Normalmente não descem ao porto com a tripulação e têm pouco impacto no enredo principal, mas têm opiniões e esperanças. Quem os narra é o Firefly.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>O que é</th>
+<th>Como funciona</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Officer</strong></td>
+<td>NPC com nome e uma especialidade</td>
+<td>Cobre lacunas: dá ranks em skills ou idiomas, ou acesso a um aspecto. Pode ser usado como vantagem (+1d6). Tem track como companheiro e pode morrer se encher. Evolui gastando stakes como milestone major</td>
+</tr>
+<tr>
+<td><strong>Gang</strong></td>
+<td>Grupo pequeno sem nome</td>
+<td>Quase sempre automático: uma vantagem ao ancorar (um chart, um specimen, uma marca limpa no navio, um segredo). Se precisar fazer algo fora da habilidade, basta <strong>um d6</strong>, e muitas vezes é melhor tratar como vantagem na sua rolagem. Cada marca na track costuma ser um marinheiro morto, a menos que a mesa prefira "ferido, afastado". Reposição: contratar no porto, pago com um cargo</td>
+</tr>
+<tr>
+<td><strong>Pack</strong></td>
+<td>Bichos treinados</td>
+<td>Menos capazes que gangs e mais imprevisíveis. Agem por instinto e não seguem ordens complexas</td>
+</tr>
+</tbody>
+</table></div>
+<p>Ao <strong>ancorar</strong>, a undercrew faz a vigia da noite.</p>
+<h3 id="c13-o-navio-reputation"><a class="anc" href="#c13-o-navio-reputation" aria-label="Link para esta seção">#</a>Reputation</h3>
+<p>Na ficha do navio, há uma track de <strong>3 caixas por facção</strong>: <strong>respect</strong>, <strong>fear</strong> e <strong>favour</strong>. Cada caixa marcada dá <strong>+1d6</strong> de vantagem ou aumenta o impact nos dealings relevantes com a facção. Muda pelas ações da tripulação (roubar de quem gosta de vocês limpa favour, vencer um leviatã que atormenta a facção pode render respect).</p></section><section class="chapter" id="c14-mires-drives-e-milestones"><h2><a class="anc" href="#c14-mires-drives-e-milestones" aria-label="Link para este capítulo">#</a><span class="n">14</span><span class="t">Mires, Drives e Milestones</span></h2><p class="epi">O mar cobra e o mar paga.</p>
+<h3 id="c14-mires-drives-e-milestones-mires"><a class="anc" href="#c14-mires-drives-e-milestones-mires" aria-label="Link para esta seção">#</a>Mires</h3>
+<p>Desgaste psicológico e vícios. O personagem marca uma caixa ao presenciar <strong>horrores do mar</strong> ou recorrer à <strong>selvageria</strong> quando a civilidade bastaria. Exemplos: ver a morte de alguém da undercrew, comer o que não devia, ser traído por um confiável, pisar onde não é bem-vindo, a viagem se estender por danos ou atrasos.</p>
+<ul>
+<li><strong>Tamanho:</strong> as mires das fichas costumam ter tracks de 2 caixas: <span class="track" role="group" aria-label="Track de 2 caixas" data-init="--"><button type="button" class="b " aria-label="Caixa 1 de 2, vazia"></button><i class="ln"></i><button type="button" class="b " aria-label="Caixa 2 de 2, vazia"></button></span></li>
+<li><strong>Efeito mecânico:</strong> ao agir contra uma mire, o personagem <strong>corta tantos dados quanto as marcas</strong> dela. O resto do efeito é narrativo.</li>
+<li><strong>Limpar:</strong> jogando para os seus <strong>drives</strong>; encontrando uma <strong>maravilha</strong> (limpa 1 ou 2 marcas, dependendo de só ver ou interagir); <strong>descansando no porto</strong> (custa recursos); <strong>cirurgião do navio</strong> em casos extremos; uma <strong>watch de paz</strong> que termina em reflexão.</li>
+<li><strong>Dica ao Firefly:</strong> quem decide qual mire marcar é o jogador. <strong>No máximo uma ou duas vezes por sessão</strong>, para ninguém se sentir preso.</li>
+</ul>
+<h3 id="c14-mires-drives-e-milestones-drives"><a class="anc" href="#c14-mires-drives-e-milestones-drives" aria-label="Link para esta seção">#</a>Drives</h3>
+<p>Metas que mantêm o personagem em pé. Quando algo <strong>avança ou satisfaz</strong> um drive, o jogador escolhe <strong>uma</strong> recompensa:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Recompensa</th>
+<th>O que dá</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Gain a Whisper</strong></td>
+<td>Um whisper ligado ao drive</td>
+</tr>
+<tr>
+<td><strong>Clear a Mark of Mire</strong></td>
+<td>Limpa uma marca de qualquer mire</td>
+</tr>
+<tr>
+<td><strong>Minor Milestone</strong></td>
+<td>Um milestone minor (uma vez por sessão)</td>
+</tr>
+<tr>
+<td><strong>Major Milestone</strong></td>
+<td>Só ao satisfazer o drive por completo. O drive sai da ficha e um novo entra (no máximo uma vez por sessão)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="c14-mires-drives-e-milestones-milestones"><a class="anc" href="#c14-mires-drives-e-milestones-milestones" aria-label="Link para esta seção">#</a>Milestones</h3>
+<p>Não são XP somado: são <strong>bilhetes</strong> que se gastam para melhorar o personagem.</p>
+<ul>
+<li><strong>Minor:</strong> uma frase curta ("Derrubou a cobra gigante"), até <strong>um por sessão</strong>.</li>
+<li><strong>Major:</strong> para marcos grandes, <strong>uma vez por arco narrativo</strong>. Escolha a frase com cuidado.</li>
+<li><strong>Extras:</strong> o Firefly pode dar um minor para toda a tripulação após uma conquista coletiva, ou um major ao encerrar um arco. Esses <strong>não contam</strong> no limite individual.</li>
+</ul>
+<p><strong>Como gastar:</strong> inicia-se um <strong>projeto</strong> em montagem (sem rolagem). Usar um minor marca <strong>1 caixa</strong>, um major marca <strong>3</strong>. Pode gastar até 3 minors de uma vez, se forem coerentes.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Melhoria</th>
+<th>Projeto (caixas a preencher)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Adicionar caixa a um aspecto</td>
+<td><span class="track" role="group" aria-label="Track de 3 caixas" data-init="---"><button type="button" class="b " aria-label="Caixa 1 de 3, vazia"></button><i class="ln"></i><button type="button" class="b " aria-label="Caixa 2 de 3, vazia"></button><i class="ln"></i><button type="button" class="b " aria-label="Caixa 3 de 3, vazia"></button></span></td>
+</tr>
+<tr>
+<td>Desenvolver um aspecto</td>
+<td><span class="track" role="group" aria-label="Track de 3 caixas" data-init="---"><button type="button" class="b " aria-label="Caixa 1 de 3, vazia"></button><i class="ln"></i><button type="button" class="b " aria-label="Caixa 2 de 3, vazia"></button><i class="ln"></i><button type="button" class="b " aria-label="Caixa 3 de 3, vazia"></button></span></td>
+</tr>
+<tr>
+<td>Novo rank em skill</td>
+<td><span class="track" role="group" aria-label="Track de 3 caixas" data-init="---"><button type="button" class="b " aria-label="Caixa 1 de 3, vazia"></button><i class="ln"></i><button type="button" class="b " aria-label="Caixa 2 de 3, vazia"></button><i class="ln"></i><button type="button" class="b " aria-label="Caixa 3 de 3, vazia"></button></span></td>
+</tr>
+<tr>
+<td>Novo rank em idioma</td>
+<td><span class="track" role="group" aria-label="Track de 3 caixas" data-init="---"><button type="button" class="b " aria-label="Caixa 1 de 3, vazia"></button><i class="ln"></i><button type="button" class="b " aria-label="Caixa 2 de 3, vazia"></button><i class="ln"></i><button type="button" class="b " aria-label="Caixa 3 de 3, vazia"></button></span></td>
+</tr>
+<tr>
+<td>Novo aspecto</td>
+<td><span class="track" role="group" aria-label="Track de 6 caixas" data-init="------"><button type="button" class="b " aria-label="Caixa 1 de 6, vazia"></button><i class="ln"></i><button type="button" class="b " aria-label="Caixa 2 de 6, vazia"></button><i class="ln"></i><button type="button" class="b " aria-label="Caixa 3 de 6, vazia"></button><i class="ln"></i><button type="button" class="b " aria-label="Caixa 4 de 6, vazia"></button><i class="ln"></i><button type="button" class="b " aria-label="Caixa 5 de 6, vazia"></button><i class="ln"></i><button type="button" class="b " aria-label="Caixa 6 de 6, vazia"></button></span></td>
+</tr>
+<tr>
+<td>Combinar dois aspectos</td>
+<td><span class="track" role="group" aria-label="Track de 6 caixas" data-init="------"><button type="button" class="b " aria-label="Caixa 1 de 6, vazia"></button><i class="ln"></i><button type="button" class="b " aria-label="Caixa 2 de 6, vazia"></button><i class="ln"></i><button type="button" class="b " aria-label="Caixa 3 de 6, vazia"></button><i class="ln"></i><button type="button" class="b " aria-label="Caixa 4 de 6, vazia"></button><i class="ln"></i><button type="button" class="b " aria-label="Caixa 5 de 6, vazia"></button><i class="ln"></i><button type="button" class="b " aria-label="Caixa 6 de 6, vazia"></button></span></td>
+</tr>
+</tbody>
+</table></div></section><section class="chapter" id="c15-caixa-de-ferramentas-do-firefly"><h2><a class="anc" href="#c15-caixa-de-ferramentas-do-firefly" aria-label="Link para este capítulo">#</a><span class="n">15</span><span class="t">Caixa de Ferramentas do Firefly</span></h2><p class="epi">Seu trabalho: apresentar um mundo, não entregar uma aventura.</p>
+<h3 id="c15-caixa-de-ferramentas-do-firefly-consequencias"><a class="anc" href="#c15-caixa-de-ferramentas-do-firefly-consequencias" aria-label="Link para esta seção">#</a>Consequências</h3>
+<ul>
+<li><strong>Unforeseen Troubles:</strong> track <strong>escondida</strong> iniciada após uma falha. Os jogadores sabem que existe, não o que é, e você revela quando enche. Ótima para dar sensação de perigo crescente.</li>
+<li><strong>Mire:</strong> quando infligir, o jogador escolhe qual marcar. Use <strong>no máximo uma ou duas vezes por sessão</strong>.</li>
+<li><strong>Effects:</strong> mudam posição (derrubar, engolir, segurar), reduzem sentidos (cegar, ensurdecer) ou impõem <strong>cut</strong>.</li>
+<li><strong>Injuries:</strong> peça ao jogador que crie uma track para a lesão. Enche com cura, e a lesão some.</li>
+<li><strong>Vendettas:</strong> inimigos recorrentes ou aliados que viraram inimigos. Reincorpore <strong>de vez em quando</strong>, para lembrar a ameaça sem ficar previsível.</li>
+</ul>
+<h3 id="c15-caixa-de-ferramentas-do-firefly-niveis-de-dano"><a class="anc" href="#c15-caixa-de-ferramentas-do-firefly-niveis-de-dano" aria-label="Link para esta seção">#</a>Níveis de dano</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Marcas</th>
+<th>Quando usar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1 a 2</strong></td>
+<td>Perigos ambientais e ataques que falharam. A maioria dos personagens ignora</td>
+</tr>
+<tr>
+<td><strong>3 a 4</strong></td>
+<td>Perigos sérios, ataques mais fortes de inimigos normais, ataques básicos de elite. Pode encher a track de um personagem frágil</td>
+</tr>
+<tr>
+<td><strong>5 a 6</strong></td>
+<td>Golpes mais fortes de uma criatura de elite. Poucas vezes por combate. Deve ser dramático</td>
+</tr>
+<tr>
+<td><strong>Massivo</strong></td>
+<td>Armas de convés e leviatãs. Preenche uma track inteira</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="c15-caixa-de-ferramentas-do-firefly-recompensas"><a class="anc" href="#c15-caixa-de-ferramentas-do-firefly-recompensas" aria-label="Link para esta seção">#</a>Recompensas</h3>
+<ul>
+<li><strong>Hooks</strong> (informação de um novo local, oportunidade em eventos, tesouro, peça de mistério, ligar enredo ao passado de um personagem).</li>
+<li><strong>Relationships:</strong> NPCs e facções que oferecem serviços, refúgio, informação e futuros ganchos. Respeitar culturas, fazer favores e falar a língua certa ajuda.</li>
+<li><strong>Milestones:</strong> minor por superar um desafio ou sobreviver a uma luta dura. Major só após um arco importante ou um encontro quase fatal.</li>
+<li><strong>Recursos:</strong> <strong>salvage</strong> por vasculhar, <strong>specimens</strong> de bichos e plantas (os raros vêm de criaturas poderosas e de partes perigosas do mar), <strong>whispers</strong> ao conhecer verdades profundas do mar, <strong>charts</strong> por favor ou estudo (e naufrágios).</li>
+<li><strong>Cargo:</strong> o "super-recurso". Equivale a 1 stake ao melhorar o navio.</li>
+</ul>
+<h3 id="c15-caixa-de-ferramentas-do-firefly-ritmo-e-dosagem"><a class="anc" href="#c15-caixa-de-ferramentas-do-firefly-ritmo-e-dosagem" aria-label="Link para esta seção">#</a>Ritmo e dosagem</h3>
+<ul>
+<li><strong>Frequência de milestones:</strong> quanto mais (principalmente majors), mais rápido o grupo evolui. Evoluir rápido demais banaliza encontros. Para campanhas curtas (4 a 12 sessões), o livro sugere um major a cada duas sessões.</li>
+<li><strong>Construção de ameaça:</strong> um pinwolf sozinho já pode ser mortal. Um bando é mais perigoso, e dar manias a eles pode ameaçar uma comunidade inteira. Controle o ritmo dos encontros.</li>
+<li><strong>Viagens:</strong> use tracks curtas, dê um gancho ou recompensa a cada encontro e conte a passagem de tempo.</li>
+<li><strong>Evite a morte</strong> de personagens em campanhas curtas se der: novos tripulantes não terão tempo de ser acolhidos.</li>
+</ul></section><section class="chapter" id="c16-anexo-da-mesa"><h2><a class="anc" href="#c16-anexo-da-mesa" aria-label="Link para este capítulo">#</a><span class="n">16</span><span class="t">Anexo da Mesa</span></h2><p class="epi">Para preencher com o que a sua tripulação escrever.</p>
+<h3 id="c16-anexo-da-mesa-the-ember-vixen"><a class="anc" href="#c16-anexo-da-mesa-the-ember-vixen" aria-label="Link para esta seção">#</a>The Ember Vixen</h3>
+<p><strong>Escolta para 4 jogadores.</strong> 18/18 stakes usados.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Rating</th>
+<th>Caixas</th>
+<th>Origem</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Armour</strong></td>
+<td><span class="track" role="group" aria-label="Track de 3 caixas" data-init="---"><button type="button" class="b " aria-label="Caixa 1 de 3, vazia"></button><i class="ln"></i><button type="button" class="b " aria-label="Caixa 2 de 3, vazia"></button><i class="ln"></i><button type="button" class="b " aria-label="Caixa 3 de 3, vazia"></button></span></td>
+<td>Standard (+1), Reef-Iron (+1)</td>
+</tr>
+<tr>
+<td><strong>Seals</strong></td>
+<td><span class="track" role="group" aria-label="Track de 2 caixas" data-init="--"><button type="button" class="b " aria-label="Caixa 1 de 2, vazia"></button><i class="ln"></i><button type="button" class="b " aria-label="Caixa 2 de 2, vazia"></button></span></td>
+<td>Moulded (+1)</td>
+</tr>
+<tr>
+<td><strong>Speed</strong></td>
+<td><span class="track" role="group" aria-label="Track de 2 caixas" data-init="--"><button type="button" class="b " aria-label="Caixa 1 de 2, vazia"></button><i class="ln"></i><button type="button" class="b " aria-label="Caixa 2 de 2, vazia"></button></span></td>
+<td>Chemical Compressor (+1)</td>
+</tr>
+<tr>
+<td><strong>Saws</strong></td>
+<td><span class="track" role="group" aria-label="Track de 2 caixas" data-init="--"><button type="button" class="b " aria-label="Caixa 1 de 2, vazia"></button><i class="ln"></i><button type="button" class="b " aria-label="Caixa 2 de 2, vazia"></button></span></td>
+<td>Sawprow (+1)</td>
+</tr>
+<tr>
+<td><strong>Stealth</strong></td>
+<td><span class="track" role="group" aria-label="Track de 1 caixas" data-init="-"><button type="button" class="b " aria-label="Caixa 1 de 1, vazia"></button></span></td>
+<td>Base</td>
+</tr>
+<tr>
+<td><strong>Tilt</strong></td>
+<td><span class="track" role="group" aria-label="Track de 2 caixas" data-init="--"><button type="button" class="b " aria-label="Caixa 1 de 2, vazia"></button><i class="ln"></i><button type="button" class="b " aria-label="Caixa 2 de 2, vazia"></button></span></td>
+<td>Broadwood (+1)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Design:</strong> Standard (5 a 10 pessoas) · Moulded · Hull Broadwood + Reef-Iron · Bite Sawprow (CQ Serrated) · Engine Chemical Compressor.</p>
+<p><strong>Fittings:</strong> Motif <strong>Transport</strong> (2 stakes) · Additions <strong>Signal Flares</strong>, <strong>Survival Station</strong> · Rooms <strong>Galley</strong>, <strong>Medical Bay</strong> · Armaments <strong>Ripsaw Prow</strong> (casco, massivo CQ Serrated) e <strong>Harpoon Turret</strong> (convés, 2 stakes, massivo LR Spike).</p>
+<p><strong>Undercrew:</strong> <strong>Marauders</strong> <span class="track" role="group" aria-label="Track de 3 caixas" data-init="---"><button type="button" class="b " aria-label="Caixa 1 de 3, vazia"></button><i class="ln"></i><button type="button" class="b " aria-label="Caixa 2 de 3, vazia"></button><i class="ln"></i><button type="button" class="b " aria-label="Caixa 3 de 3, vazia"></button></span> (gang, 2 stakes, combate corpo a corpo) · <strong>Spring-Foxes</strong> <span class="track" role="group" aria-label="Track de 3 caixas" data-init="---"><button type="button" class="b " aria-label="Caixa 1 de 3, vazia"></button><i class="ln"></i><button type="button" class="b " aria-label="Caixa 2 de 3, vazia"></button><i class="ln"></i><button type="button" class="b " aria-label="Caixa 3 de 3, vazia"></button></span> (pack, 1 stake, avisam de perigos vindos da copa).</p>
+<p><strong>Quirk:</strong> a bandeira velha de rabo de raposa no convés nunca para de balançar, mesmo sem vento.</p>
+<p><strong>Pontos de atenção:</strong> Stealth 1 e Speed 2 deixam o Vixen melhor para enfrentar do que para escapar. Reputation e carga ainda estão vazios. A Scrutiny (regra aérea da expansão <em>Storm &amp; Root</em>) fica em branco porque a mesa fica no nível do mar.</p>
+<h3 id="c16-anexo-da-mesa-a-tripulacao"><a class="anc" href="#c16-anexo-da-mesa-a-tripulacao" aria-label="Link para este capítulo">#</a>A Tripulação</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Personagem</th>
+<th>Jogador</th>
+<th>Bloodline · Origin · Post</th>
+<th>Edges</th>
+<th>Destaques</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Atom</strong></td>
+<td>Rogerinho</td>
+<td>Ironbound · Amberclad · Screw</td>
+<td>Iron, Teeth, Tides</td>
+<td>Tanque corpo a corpo: Prowhammer (CQ Blunt), Titanic, Ferrokinesis. <em>Broadwood Carapace ainda sem as 3 resistências escolhidas</em></td>
+</tr>
+<tr>
+<td><strong>Toadvine</strong></td>
+<td>Flávio</td>
+<td>Gau · Amberclad · Slinger</td>
+<td>Instinct, Sharps, Tides</td>
+<td>Tiro: Hammerpin Revolver, Copper Sawn-Off, Trigger Discipline, Toe to Toe. Mais equilibrado socialmente</td>
+</tr>
+<tr>
+<td><strong>Barnabass</strong></td>
+<td>Alexandre</td>
+<td>Itzenko · Windward · Raveller</td>
+<td>Grace, Sharps, Teeth</td>
+<td>Mobilidade e área: Ravelliko, Chain Attack, Dirty Fighter, Steel-Step Dance, Wingtip Swing e Translucent Wings (Float, Hover e Soar por uma cena). Hunt, Sway e Vault em 3: o mais forte da mesa em Sway. Drives: ver todos os tecidos do mundo e alcançar o pináculo da tecelagem</td>
+</tr>
+<tr>
+<td><strong>Ralizzar Fatica</strong></td>
+<td>Daniel</td>
+<td>Ektus · Spit-Born · Smuggler</td>
+<td>Grace, Iron, Tides</td>
+<td>Black-Market Pistol (LR Blast), Disarming Cutlass, Surgical Strike. Fraco em Sway.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Edges da mesa:</strong> Tides está em três personagens (Atom, Toadvine, Ralizzar). Teeth está no Atom e no Barnabass, Instinct só no Toadvine, e <strong>ninguém tem Veils</strong>. Pense nisso ao desenhar desafios furtivos ou de manipulação.</p>
+<h3 id="c16-anexo-da-mesa-regras-da-casa"><a class="anc" href="#c16-anexo-da-mesa-regras-da-casa" aria-label="Link para este capítulo">#</a>Regras da casa</h3>
+<ul>
+<li><strong>Mires e drives</strong> não são definitivos nem seguem os modelos do livro. São introduzidos <strong>aos poucos durante as sessões</strong>, inclusive como parte da ideia do oráculo.</li>
+<li><strong>Whispers</strong> continuam como no livro: informação viva, recompensa por descobrir verdades do mar. <strong>Não</strong> concedem mire sozinhos.</li>
+<li><strong>Scrutiny</strong> não é usada (mesa em nível do mar).</li>
+</ul>
+<h3 id="c16-anexo-da-mesa-notas-da-sessao"><a class="anc" href="#c16-anexo-da-mesa-notas-da-sessao" aria-label="Link para este capítulo">#</a>Notas da sessão</h3>
+<p><em>(espaço livre para o Firefly)</em></p></section>
+  <p class="empty">Nada encontrado. Tente outro termo, em português ou inglês.</p>
+  <footer class="foot">Guia de Consulta do Firefly · Uma canção da Relva e da Selva. Material de apoio de mesa, escrito em português a partir do <em>Book of Rules</em> de The Wildsea. Não substitui o livro.<br><button class="btn" type="button" data-act="reset">Limpar marcas das tracks</button></footer>
+</div>
+</main>
+</div>
+<div class="sheet" role="search"><input class="search" type="search" placeholder="Buscar regra" aria-label="Buscar no guia" autocomplete="off"><button class="btn" data-act="closefind" type="button">Fechar</button></div>
+<div class="dock" role="toolbar" aria-label="Atalhos">
+  <button type="button" data-act="menu">Sumário</button>
+  <button type="button" data-act="find">Buscar</button>
+  <button type="button" data-act="theme">Escuro</button>
+  <button type="button" class="go" data-act="top">Topo</button>
+</div>
+<script>
+(function(){
+  var root=document.documentElement,body=document.body;
+  root.classList.add('js');
+  var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;if(reduce)root.classList.add('reduce');
+  try{var t=localStorage.getItem('firefly-theme');if(t)root.setAttribute('data-theme',t)}catch(e){}
+  function dark(){var a=root.getAttribute('data-theme');return a?a==='dark':matchMedia('(prefers-color-scheme:dark)').matches}
+  var tbs=document.querySelectorAll('[data-act="theme"]');
+  function label(){tbs.forEach(function(b){b.textContent=dark()?'Claro':'Escuro'});var m=document.querySelector('meta[name=theme-color]');if(m)m.content=dark()?'#0E1812':'#ECEFE3'}
+  tbs.forEach(function(b){b.addEventListener('click',function(){var n=dark()?'light':'dark';root.setAttribute('data-theme',n);try{localStorage.setItem('firefly-theme',n)}catch(e){}label()})});label();
+
+  /* vaga-lumes do cabeçalho */
+  var fl=document.querySelector('.flies');
+  if(fl&&!reduce){var n=innerWidth<700?9:18;
+    for(var i=0;i<n;i++){var f=document.createElement('i');f.className='fly';
+      f.style.cssText='left:'+(Math.random()*100)+'%;top:'+(10+Math.random()*85)+'%;--x:'+(Math.random()*90-45)+'px;--y:'+(Math.random()*70-45)+'px;--d:'+(7+Math.random()*7)+'s;--dl:'+(-Math.random()*12)+'s';
+      fl.appendChild(f)}}
+
+  /* tabelas: rótulos para o modo cartão no celular */
+  document.querySelectorAll('table').forEach(function(tb){
+    var hs=[].map.call(tb.querySelectorAll('thead th'),function(h){return h.textContent.trim()});
+    tb.querySelectorAll('tbody tr').forEach(function(tr){[].forEach.call(tr.children,function(td,i){if(i&&hs[i]&&hs[i]!=='Track')td.setAttribute('data-l',hs[i])})})});
+
+  /* tracks clicáveis: vazia > marcada > burn */
+  var tracks=document.querySelectorAll('.track:not(.hid)');
+  tracks.forEach(function(t){if(t.dataset.init.length>8)t.classList.add('long')});
+  function setB(b,st){b.classList.remove('m','x');if(st)b.classList.add(st);
+    var i=[].indexOf.call(b.parentNode.querySelectorAll('.b'),b),tot=b.parentNode.querySelectorAll('.b').length;
+    b.setAttribute('aria-label','Caixa '+(i+1)+' de '+tot+', '+(st==='x'?'burn':st==='m'?'marcada':'vazia'))}
+  document.addEventListener('click',function(e){
+    var b=e.target.closest&&e.target.closest('.track:not(.hid) .b');if(!b)return;
+    var st=b.classList.contains('x')?'':b.classList.contains('m')?'x':'m';
+    setB(b,st);b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')});
+  function resetTracks(){tracks.forEach(function(t){var bs=t.querySelectorAll('.b');t.dataset.init.split('').forEach(function(c,i){setB(bs[i],c==='x'?'x':c==='m'?'m':'')})})}
+  var rb=document.querySelector('[data-act="reset"]');if(rb)rb.addEventListener('click',resetTracks);
+
+  /* capítulos, menu, busca */
+  var chapters=[].slice.call(document.querySelectorAll('.chapter'));
+  var items={};document.querySelectorAll('nav .ch').forEach(function(li){items[li.dataset.target]=li});
+  function drawer(v){body.classList.toggle('drawer',v)}
+  function sheet(v){body.classList.toggle('sheetopen',v);if(v){setTimeout(function(){document.querySelector('.sheet .search').focus()},260)}else document.activeElement&&document.activeElement.blur()}
+  document.querySelectorAll('[data-act="menu"]').forEach(function(b){b.addEventListener('click',function(){drawer(true)})});
+  document.querySelectorAll('[data-act="find"]').forEach(function(b){b.addEventListener('click',function(){sheet(true)})});
+  document.querySelectorAll('[data-act="closefind"]').forEach(function(b){b.addEventListener('click',function(){sheet(false)})});
+  document.querySelectorAll('[data-act="top"]').forEach(function(b){b.addEventListener('click',function(){scrollTo({top:0})})});
+  document.querySelector('.scrim').addEventListener('click',function(){drawer(false)});
+  document.querySelectorAll('nav a').forEach(function(a){a.addEventListener('click',function(){drawer(false)})});
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'){drawer(false);sheet(false)}
+    if(e.key==='/'&&document.activeElement.tagName!=='INPUT'){e.preventDefault();var s=document.querySelector('.side .search');if(innerWidth<=900)sheet(true);else{s.focus();s.select()}}});
+
+  /* o vaga-lume que desliza no sumário */
+  var glider=document.querySelector('.glider'),current=null,sideEl=document.querySelector('.side');
+  function place(){var li=items[current];if(!li)return;var a=li.firstElementChild,nv=document.querySelector('nav');
+    var y=a.getBoundingClientRect().top-nv.getBoundingClientRect().top+a.offsetHeight/2;
+    glider.style.transform='translateY('+y+'px)';glider.classList.add('on')}
+  function setActive(id){
+    if(current===id)return;current=id;
+    Object.keys(items).forEach(function(k){items[k].classList.remove('active','open')});
+    var li=items[id];if(!li)return;li.classList.add('active','open');place();
+    if(innerWidth>900){var top=li.offsetTop;if(top<sideEl.scrollTop+40||top>sideEl.scrollTop+sideEl.clientHeight-140)sideEl.scrollTo({top:top-90,behavior:reduce?'auto':'smooth'})}}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!e.target.hidden)setActive(e.target.id)})},{rootMargin:'-12% 0px -75% 0px'});
+  chapters.forEach(function(c){io.observe(c)});
+  var seen=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('seen');seen.unobserve(e.target)}})},{rootMargin:'0px 0px -12% 0px'});
+  chapters.forEach(function(c){seen.observe(c)});
+  addEventListener('resize',place);
+
+  var inputs=document.querySelectorAll('.search'),empty=document.querySelector('.empty'),timer;
+  function clearMarks(){document.querySelectorAll('mark').forEach(function(m){var p=m.parentNode;p.replaceChild(document.createTextNode(m.textContent),m);p.normalize()})}
+  function fold(s){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
+  function markIn(el,q){
+    var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,{acceptNode:function(n){return n.parentNode.closest('script,style,mark,button')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT}});
+    var nodes=[];while(w.nextNode())nodes.push(w.currentNode);
+    nodes.forEach(function(n){var f=fold(n.nodeValue),i=f.indexOf(q);if(i<0)return;
+      var frag=document.createDocumentFragment(),last=0,txt=n.nodeValue;
+      while(i>=0){frag.appendChild(document.createTextNode(txt.slice(last,i)));var m=document.createElement('mark');m.textContent=txt.slice(i,i+q.length);frag.appendChild(m);last=i+q.length;i=f.indexOf(q,last)}
+      frag.appendChild(document.createTextNode(txt.slice(last)));n.parentNode.replaceChild(frag,n)})}
+  function run(v){clearMarks();var q=fold(v.trim()),shown=0;
+    document.querySelector('.tocbox').hidden=!!q;
+    chapters.forEach(function(c){var hit=!q||fold(c.textContent).indexOf(q)>=0;c.hidden=!hit;items[c.id].classList.toggle('hide',!hit);if(hit){shown++;c.classList.add('seen');if(q)markIn(c,q)}});
+    empty.style.display=(q&&!shown)?'block':'none';place()}
+  inputs.forEach(function(inp){inp.addEventListener('input',function(){inputs.forEach(function(o){if(o!==inp)o.value=inp.value});clearTimeout(timer);var v=inp.value;timer=setTimeout(function(){run(v)},120)})});
+  if(location.hash){var h=document.getElementById(location.hash.slice(1));if(h)setTimeout(function(){h.scrollIntoView()},60)}
+  var dock=document.querySelector('.dock'),lastY=0;
+  addEventListener('scroll',function(){var y=scrollY;if(dock&&innerWidth<=900&&!body.classList.contains('sheetopen')){dock.style.transform=(y>lastY+8&&y>400)?'translate(-50%,140%)':'';dock.style.opacity=(y>lastY+8&&y>400)?'0':''}lastY=y},{passive:true});
+})();
+</script>
+</body>
+</html>
