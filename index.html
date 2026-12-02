@@ -11,14 +11,14 @@
 <style>
 :root{
   --paper:#ECEFE3;--panel:#F6F8EF;--ink:#17261D;--soft:#45594B;--leaf:#2F5D3A;--leaf2:#E1E9D6;
-  --lantern:#B9791A;--line:#C6CFBA;--head:#DDE5CF;--mark:#F3D98A;--box:#F6F8EF;
+  --lantern:#B9791A;--line:#C6CFBA;--head:#DDE5CF;--mark:#F3D98A;--box:#F6F8EF;--wing:#5C7364;
   --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
   --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
   --safe-b:env(safe-area-inset-bottom,0px);--safe-t:env(safe-area-inset-top,0px);
   color-scheme:light;
 }
-:root[data-theme="dark"]{--paper:#0E1812;--panel:#14231A;--ink:#DCE5D4;--soft:#A2B5A6;--leaf:#86C492;--leaf2:#1B2E22;--lantern:#EDB63F;--line:#2A3C30;--head:#1B2E22;--mark:#5E4A12;--box:#0E1812;color-scheme:dark}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#0E1812;--panel:#14231A;--ink:#DCE5D4;--soft:#A2B5A6;--leaf:#86C492;--leaf2:#1B2E22;--lantern:#EDB63F;--line:#2A3C30;--head:#1B2E22;--mark:#5E4A12;--box:#0E1812;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#0E1812;--panel:#14231A;--ink:#DCE5D4;--soft:#A2B5A6;--leaf:#86C492;--leaf2:#1B2E22;--lantern:#EDB63F;--line:#2A3C30;--head:#1B2E22;--mark:#5E4A12;--box:#0E1812;--wing:#DCE5D4;color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#0E1812;--panel:#14231A;--ink:#DCE5D4;--soft:#A2B5A6;--leaf:#86C492;--leaf2:#1B2E22;--lantern:#EDB63F;--line:#2A3C30;--head:#1B2E22;--mark:#5E4A12;--box:#0E1812;--wing:#DCE5D4;color-scheme:dark}}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:16px;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:var(--paper);color:var(--ink);font:16.5px/1.62 var(--sans);-webkit-text-size-adjust:100%;overflow-x:hidden}
@@ -30,6 +30,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .side{position:sticky;top:0;height:100vh;overflow:auto;border-right:1px solid var(--line);background:var(--panel);padding:18px 14px 28px;scrollbar-width:thin}
 .brand{font:700 18px/1.2 var(--serif);margin:2px 6px 14px;display:flex;align-items:center;gap:12px}
 .brand svg{flex:none;width:63px;height:63px}
+.brand svg path{stroke:var(--wing)}.brand svg path,.brand svg ellipse{fill:var(--wing)}.brand svg ellipse{fill:var(--wing)}
 .brand-text small{display:block;font:400 12.5px/1.4 var(--sans);color:var(--soft);margin-top:3px}
 .tools{display:flex;gap:6px;margin:0 4px 14px}
 .search{flex:1;min-width:0;padding:9px 11px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);font:inherit;font-size:15px}
@@ -553,8 +554,7 @@ mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 1px;animat
 <li><strong>Hijack (roubar o foco):</strong> algumas habilidades permitem tomar o foco de um oponente, aliado ou elemento do mundo. Se for de outro jogador, ele precisa <strong>concordar</strong>. Ao terminar, o foco <strong>volta</strong> ao que foi roubado.</li>
 </ul>
 <p><strong>Ganchos (hooks):</strong> o Firefly não entrega uma aventura pronta. Ele oferece trechos de informação ou oportunidade (um festival no porto, um acampamento recente num naufrágio, uma conversa entreouvida). Os jogadores escolhem quais seguir, quando e se vão. Não é preciso transformar tudo em aventura.</p>
-<p><strong>Arcos (arcs):</strong> ganchos grandes que atravessam várias sessões. Podem ser <strong>pré-definidos</strong> (o grupo combina o tema antes) ou <strong>emergentes</strong> (surgem sozinhos de pontas soltas). Em ambos, o foco é a tripulação: a história precisa importar para os personagens e interessar à mesa.</p></section><section class="chapter" id="c6-os-numeros-do-personagem"><h2><a class="anc" href="#c6-os-numeros-do-personagem" aria-label="Link para este capítulo">#</a><span class="n">6</span><span class="t">Os Números do Personagem</span></h2>
-<h3 id="c6-os-numeros-do-personagem-edges-1d6-quando-a-abordagem-combina"><a class="anc" href="#c6-os-numeros-do-personagem-edges-1d6-quando-a-abordagem-combina" aria-label="Link para esta seção">#</a>Edges (1d6 quando a abordagem combina)</h3>
+<p><strong>Arcos (arcs):</strong> ganchos grandes que atravessam várias sessões. Podem ser <strong>pré-definidos</strong> (o grupo combina o tema antes) ou <strong>emergentes</strong> (surgem sozinhos de pontas soltas). Em ambos, o foco é a tripulação: a história precisa importar para os personagens e interessar à mesa.</p></section><section class="chapter" id="c6-os-numeros-do-personagem"><h2><a class="anc" href="#c6-os-numeros-do-personagem" aria-label="Link para este capítulo">#</a><span class="n">6</span><span class="t">Os Números do Personagem</span></h2><h3 id="c6-os-numeros-do-personagem-edges-1d6-quando-a-abordagem-combina"><a class="anc" href="#c6-os-numeros-do-personagem-edges-1d6-quando-a-abordagem-combina" aria-label="Link para esta seção">#</a>Edges (1d6 quando a abordagem combina)</h3>
 <p><em>Seu modo preferido de resolver problemas.</em></p>
 <div class="tw"><table>
 <thead>
@@ -909,7 +909,7 @@ mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 1px;animat
 <ul>
 <li><strong>Abordagem:</strong> combine o método com o NPC. Flourish, Outwit, Study e Sway ajudam.</li>
 <li><strong>Idioma:</strong> falar a língua dele mostra respeito e é uma boa fonte de informação cultural. Pode substituir uma skill social, mas o Firefly provavelmente aplica cut ou reduz impact.</li>
-<li><strong>Facções e favores:</strong> cada reach has as suas, e a tripulação ganha respeito, medo ou favor ao agir. Isso é chamado em dealings futuros.</li>
+<li><strong>Facções e favores:</strong> cada reach tem as suas, e a tripulação ganha respeito, medo ou favor ao agir. Isso é chamado em dealings futuros.</li>
 <li><strong>Troca:</strong> o mar roda no escambo de recursos. Pergunte o que o NPC realmente precisa: oferecer algo de que ele precisa rende mais.</li>
 <li><strong>Conhecimento:</strong> fatos óbvios do mundo (o mar é de árvores) saem sem rolagem. Segredos pedem rolagem. Cada personagem também sabe o básico do próprio passado.</li>
 </ul></section><section class="chapter" id="c10-combate"><h2><a class="anc" href="#c10-combate" aria-label="Link para este capítulo">#</a><span class="n">10</span><span class="t">Combate</span></h2><p class="epi">Lâminas fora, pistolas prontas. O mar não espera.</p>
@@ -1362,7 +1362,7 @@ mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 1px;animat
 </table></div>
 <h3 id="c13-o-navio-dano-ao-navio"><a class="anc" href="#c13-o-navio-dano-ao-navio" aria-label="Link para esta seção">#</a>Dano ao navio</h3>
 <ul>
-<li><strong>Dano de rating:</strong> marca caixas na rating mais adequada. Chaque marca tira um dado das próximas rolagens dela.</li>
+<li><strong>Dano de rating:</strong> marca caixas na rating mais adequada. Cada marca tira um dado das próximas rolagens dela.</li>
 <li><strong>Dano estrutural:</strong> deixa uma sala, armamento ou fitting inoperante até o conserto. O Firefly define uma <strong>track de reparo</strong>.</li>
 <li><strong>Dano à carga:</strong> a viagem deixa o navio inteiro mas estraga carga. Carga quebrada em geral não volta, mas rende alguns recursos.</li>
 <li>Consertos no mar são difíceis e gastam recursos. Estaleiro é muito melhor.</li>
@@ -1580,7 +1580,7 @@ mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 1px;animat
 <p><strong>Undercrew:</strong> <strong>Marauders</strong> <span class="track" role="group" aria-label="Track de 3 caixas" data-init="---"><button type="button" class="b " aria-label="Caixa 1 de 3, vazia"></button><i class="ln"></i><button type="button" class="b " aria-label="Caixa 2 de 3, vazia"></button><i class="ln"></i><button type="button" class="b " aria-label="Caixa 3 de 3, vazia"></button></span> (gang, 2 stakes, combate corpo a corpo) · <strong>Spring-Foxes</strong> <span class="track" role="group" aria-label="Track de 3 caixas" data-init="---"><button type="button" class="b " aria-label="Caixa 1 de 3, vazia"></button><i class="ln"></i><button type="button" class="b " aria-label="Caixa 2 de 3, vazia"></button><i class="ln"></i><button type="button" class="b " aria-label="Caixa 3 de 3, vazia"></button></span> (pack, 1 stake, avisam de perigos vindos da copa).</p>
 <p><strong>Quirk:</strong> a bandeira velha de rabo de raposa no convés nunca para de balançar, mesmo sem vento.</p>
 <p><strong>Pontos de atenção:</strong> Stealth 1 e Speed 2 deixam o Vixen melhor para enfrentar do que para escapar. Reputation e carga ainda estão vazios. A Scrutiny (regra aérea da expansão <em>Storm &amp; Root</em>) fica em branco porque a mesa fica no nível do mar.</p>
-<h3 id="c16-anexo-da-mesa-a-tripulacao"><a class="anc" href="#c16-anexo-da-mesa-a-tripulacao" aria-label="Link para este capítulo">#</a>A Tripulação</h3>
+<h3 id="c16-anexo-da-mesa-a-tripulacao"><a class="anc" href="#c16-anexo-da-mesa-a-tripulacao" aria-label="Link para esta seção">#</a>A Tripulação</h3>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -1611,7 +1611,7 @@ mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 1px;animat
 <td>Alexandre</td>
 <td>Itzenko · Windward · Raveller</td>
 <td>Grace, Sharps, Teeth</td>
-<td>Mobilidade e área: Ravelliko, Chain Attack, Dirty Fighter, Steel-Step Dance, Wingtip Swing e Translucent Wings (Float, Hover e Soar por uma cena). Hunt, Sway e Vault em 3: o mais forte da mesa em Sway. Drives: ver todos os tecidos do mundo e alcançar o pináculo da tecelagem</td>
+<td>Mobilidade e área: Ravelliko, Chain Attack, Dirty Fighter, Steel-Step Dance, Wingtip Swing e Translucent Wings (Float, Hover e Soar por uma cena). Skills: Sway 3, Vault 3, Hunt 2, Rattle 2 e Tend 2, o que o deixa como suporte que cura e conserta. O mais forte da mesa em Sway. Drives: ver todos os tecidos do mundo e alcançar o pináculo da tecelagem</td>
 </tr>
 <tr>
 <td><strong>Ralizzar Fatica</strong></td>
@@ -1623,13 +1623,13 @@ mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 1px;animat
 </tbody>
 </table></div>
 <p><strong>Edges da mesa:</strong> Tides está em três personagens (Atom, Toadvine, Ralizzar). Teeth está no Atom e no Barnabass, Instinct só no Toadvine, e <strong>ninguém tem Veils</strong>. Pense nisso ao desenhar desafios furtivos ou de manipulação.</p>
-<h3 id="c16-anexo-da-mesa-regras-da-casa"><a class="anc" href="#c16-anexo-da-mesa-regras-da-casa" aria-label="Link para este capítulo">#</a>Regras da casa</h3>
+<h3 id="c16-anexo-da-mesa-regras-da-casa"><a class="anc" href="#c16-anexo-da-mesa-regras-da-casa" aria-label="Link para esta seção">#</a>Regras da casa</h3>
 <ul>
 <li><strong>Mires e drives</strong> não são definitivos nem seguem os modelos do livro. São introduzidos <strong>aos poucos durante as sessões</strong>, inclusive como parte da ideia do oráculo.</li>
 <li><strong>Whispers</strong> continuam como no livro: informação viva, recompensa por descobrir verdades do mar. <strong>Não</strong> concedem mire sozinhos.</li>
 <li><strong>Scrutiny</strong> não é usada (mesa em nível do mar).</li>
 </ul>
-<h3 id="c16-anexo-da-mesa-notas-da-sessao"><a class="anc" href="#c16-anexo-da-mesa-notas-da-sessao" aria-label="Link para este capítulo">#</a>Notas da sessão</h3>
+<h3 id="c16-anexo-da-mesa-notas-da-sessao"><a class="anc" href="#c16-anexo-da-mesa-notas-da-sessao" aria-label="Link para esta seção">#</a>Notas da sessão</h3>
 <p><em>(espaço livre para o Firefly)</em></p></section>
   <p class="empty">Nada encontrado. Tente outro termo, em português ou inglês.</p>
   <footer class="foot">Guia de Consulta do Firefly · Uma canção da Relva e da Selva. Material de apoio de mesa, escrito em português a partir do <em>Book of Rules</em> de The Wildsea. Não substitui o livro.<br><button class="btn" type="button" data-act="reset">Limpar marcas das tracks</button></footer>
